@@ -1,0 +1,67 @@
+---
+import { siteConfig } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 bg-clpc-navy-deep text-slate-300">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <div class="inline-block rounded-xl bg-white px-3.5 py-2">
+          <img
+            src="/images/logo-clpc.png"
+            alt={siteConfig.name}
+            class="h-10 w-auto object-contain"
+            width="140"
+            height="40"
+          />
+        </div>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
+          {siteConfig.tagline}
+        </p>
+        <p class="mt-3 text-xs text-slate-400">
+          {siteConfig.address}, {siteConfig.city}
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-bold tracking-wider text-white uppercase">Sitio</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="/nosotros" class="hover:text-clpc-green-light">Nosotros y Gobernanza</a></li>
+          <li><a href="/comunidad" class="hover:text-clpc-green-light">Mesas y Socios</a></li>
+          <li><a href="/noticias" class="hover:text-clpc-green-light">Noticias y Hitos</a></li>
+          <li><a href="/documentos" class="hover:text-clpc-green-light">Documentos y Guías</a></li>
+          <li><a href="/contacto" class="hover:text-clpc-green-light">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-bold tracking-wider text-white uppercase">Contacto Directo</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href={`mailto:${siteConfig.email}`} class="hover:text-clpc-green-light">
+              {siteConfig.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={siteConfig.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 hover:text-clpc-green-light"
+            >
+              LinkedIn oficial
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
+      <p>© {year} {siteConfig.name} ({siteConfig.shortName}).</p>
+      <p>Constituida el {siteConfig.foundedDate} · Puerto de Coquimbo, Chile.</p>
+    </div>
+  </div>
+</footer>

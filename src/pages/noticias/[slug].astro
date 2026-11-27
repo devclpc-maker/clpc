@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../data/site';
+import { newsItems } from '../../data/news';
+
+export function getStaticPaths() {
+  return newsItems.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+
+<BaseLayout title={`${article.title} | ${siteConfig.shortName}`} description={article.excerpt}>
+  <section class="bg-gradient-to-br from-clpc-navy-deep to-clpc-navy py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <a href="/noticias" class="inline-flex items-center gap-1.5 text-sm font-semibold text-clpc-green-light hover:text-white">
+        <span aria-hidden="true">←</span> Volver a Noticias
+      </a>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center rounded-full bg-clpc-green/15 px-3 py-1 text-xs font-semibold text-clpc-green-light">
+          {article.category}
+        </span>
+        <time datetime={article.date} class="text-sm text-slate-300">
+          {new Date(article.date + 'T12:00:00').toLocaleDateString('es-CL', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          })}
+        </time>
+      </div>
+      <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+        {article.title}
+      </h1>
+    </div>
+  </section>
+
+  <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="prose prose-lg prose-slate mx-auto max-w-none">
+      {article.content.map((paragraph: string) => <p>{paragraph}</p>)}
+
+      {article.sourceLabel && article.sourceUrl && (
+        <p class="mt-10 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm text-slate-600">
+          <strong>Fuente:</strong>{' '}
+          <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" class="text-clpc-navy underline hover:text-clpc-green">
+            {article.sourceLabel}
+          </a>
+        </p>
+      )}
+    </div>
+  </article>
+</BaseLayout>

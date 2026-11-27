@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../data/site';
+import TopBanner from '../components/TopBanner.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AnnouncementPopup from '../components/AnnouncementPopup.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${siteConfig.shortName} | ${siteConfig.name}`,
+  description = siteConfig.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/images/logo-clpc.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-slate-900 antialiased">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-clpc-navy focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <TopBanner />
+    <Header />
+
+    <main id="contenido-principal" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <AnnouncementPopup />
+  </body>
+</html>
