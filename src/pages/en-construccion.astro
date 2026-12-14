@@ -1,0 +1,170 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../data/site';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sitio en Construcción | {siteConfig.shortName}</title>
+    <meta name="description" content="Próximamente disponible el nuevo sitio web de la Comunidad Logística Portuaria Coquimbo (CLPC)." />
+    <link rel="icon" type="image/png" href="/images/logo-clpc.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col justify-between bg-gradient-to-b from-clpc-navy-deep via-clpc-navy-dark to-slate-950 text-white antialiased">
+    <!-- Top bar -->
+    <header class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+      <div class="rounded-xl bg-white px-3.5 py-2 shadow-lg">
+        <img
+          src="/images/logo-clpc.png"
+          alt={siteConfig.name}
+          class="h-10 w-auto object-contain"
+          width="140"
+          height="40"
+        />
+      </div>
+      <a
+        href={`mailto:${siteConfig.email}`}
+        class="rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white/90 backdrop-blur transition hover:bg-white/15 sm:text-sm"
+      >
+        {siteConfig.email}
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 py-8 text-center">
+      <span class="inline-flex items-center gap-2 rounded-full bg-clpc-green/15 px-4 py-1.5 text-xs font-bold tracking-wider text-clpc-green-light uppercase sm:text-sm">
+        <span class="h-2 w-2 rounded-full bg-clpc-green animate-pulse"></span>
+        Puerto de Coquimbo · Sitio en Construcción
+      </span>
+
+      <h1 class="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Muy pronto estará disponible nuestro nuevo portal
+      </h1>
+
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        Estamos preparando un espacio renovado para la <strong class="text-white">{siteConfig.name}</strong>,
+        conectando a los actores públicos y privados de la cadena logística portuaria.
+      </p>
+
+      <!-- Animated Port of Coquimbo SVG -->
+      <div class="mt-10 w-full max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 p-3 shadow-2xl backdrop-blur">
+        <svg viewBox="0 0 800 320" class="w-full h-auto rounded-2xl" role="img" aria-label="Animación del Puerto de Coquimbo con grúa pórtico, buque portacontenedores y la Cruz del Tercer Milenio">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e0a0a" />
+              <stop offset="55%" stop-color="#450a0a" />
+              <stop offset="100%" stop-color="#991b1b" />
+            </linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f2942" />
+              <stop offset="100%" stop-color="#061320" />
+            </linearGradient>
+          </defs>
+
+          <!-- Sky -->
+          <rect width="800" height="230" fill="url(#sky)" />
+
+          <!-- Subtle stars -->
+          <circle cx="90" cy="45" r="1.5" fill="#fff" opacity="0.6" />
+          <circle cx="210" cy="30" r="1" fill="#fff" opacity="0.5" />
+          <circle cx="340" cy="60" r="1.5" fill="#fff" opacity="0.7" />
+          <circle cx="520" cy="35" r="1.2" fill="#fff" opacity="0.6" />
+          <circle cx="690" cy="50" r="1.5" fill="#fff" opacity="0.5" />
+
+          <!-- Coquimbo Hills & Cruz del Tercer Milenio -->
+          <path d="M0 230 L0 165 Q90 120 190 155 Q290 185 400 170 L400 230 Z" fill="#1e1b2e" opacity="0.9" />
+          <!-- Cruz del Tercer Milenio silhouette on the hill -->
+          <g transform="translate(115, 92)" fill="#e2e8f0" opacity="0.85">
+            <rect x="9" y="0" width="4" height="44" rx="1" />
+            <rect x="0" y="10" width="22" height="4" rx="1" />
+          </g>
+
+          <!-- Pier / Terminal -->
+          <rect x="0" y="210" width="380" height="26" fill="#334155" />
+          <rect x="0" y="206" width="380" height="5" fill="#8c5230" />
+
+          <!-- Stacked Containers on Pier -->
+          <rect x="40" y="186" width="34" height="20" rx="2" fill="#7bb82d" />
+          <rect x="78" y="186" width="34" height="20" rx="2" fill="#991b1b" />
+          <rect x="58" y="166" width="34" height="20" rx="2" fill="#0284c7" />
+
+          <!-- Port Gantry Crane -->
+          <g stroke="#e2e8f0" stroke-width="4" fill="none" stroke-linecap="round">
+            <line x1="210" y1="206" x2="225" y2="95" />
+            <line x1="270" y1="206" x2="255" y2="95" />
+            <line x1="185" y1="95" x2="365" y2="95" stroke-width="5" />
+            <line x1="225" y1="95" x2="240" y2="72" stroke-width="3" />
+            <line x1="255" y1="95" x2="240" y2="72" stroke-width="3" />
+          </g>
+
+          <!-- Animated Trolley & Container -->
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0,0; 65,0; 0,0" dur="6s" repeatCount="indefinite" />
+            <rect x="275" y="96" width="16" height="8" rx="2" fill="#7bb82d" />
+            <line x1="283" y1="104" x2="283" y2="142" stroke="#cbd5e1" stroke-width="2" />
+            <rect x="268" y="142" width="30" height="16" rx="2" fill="#8cc63f" />
+          </g>
+
+          <!-- Animated Container Ship -->
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0,0; -14,2; 0,0; 10,-1; 0,0" dur="7s" repeatCount="indefinite" />
+            <!-- Hull -->
+            <path d="M440 210 L690 210 L665 242 L455 242 Z" fill="#1e293b" />
+            <path d="M446 210 L686 210 L682 217 L449 217 Z" fill="#991b1b" />
+            <!-- Bridge -->
+            <rect x="625" y="164" width="34" height="46" rx="2" fill="#f8fafc" />
+            <rect x="631" y="172" width="22" height="8" rx="1" fill="#0f172a" />
+            <!-- Ship Containers -->
+            <rect x="470" y="190" width="32" height="20" rx="1.5" fill="#7bb82d" />
+            <rect x="505" y="190" width="32" height="20" rx="1.5" fill="#0284c7" />
+            <rect x="540" y="190" width="32" height="20" rx="1.5" fill="#8c5230" />
+            <rect x="575" y="190" width="32" height="20" rx="1.5" fill="#dc2626" />
+            <rect x="488" y="170" width="32" height="20" rx="1.5" fill="#8cc63f" />
+            <rect x="523" y="170" width="32" height="20" rx="1.5" fill="#f59e0b" />
+            <rect x="558" y="170" width="32" height="20" rx="1.5" fill="#0284c7" />
+          </g>
+
+          <!-- Sea & Animated Waves -->
+          <rect x="0" y="230" width="800" height="90" fill="url(#sea)" />
+          <path d="M-40 245 Q 20 235 80 245 T 200 245 T 320 245 T 440 245 T 560 245 T 680 245 T 800 245 T 920 245" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.45">
+            <animateTransform attributeName="transform" type="translate" from="0 0" to="-120 0" dur="4s" repeatCount="indefinite" />
+          </path>
+          <path d="M-40 268 Q 30 258 100 268 T 240 268 T 380 268 T 520 268 T 660 268 T 800 268 T 940 268" fill="none" stroke="#7bb82d" stroke-width="2" opacity="0.3">
+            <animateTransform attributeName="transform" type="translate" from="-140 0" to="0 0" dur="5.5s" repeatCount="indefinite" />
+          </path>
+        </svg>
+      </div>
+
+      <!-- Actions -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={`mailto:${siteConfig.email}`}
+          class="inline-flex items-center gap-2 rounded-xl bg-clpc-green px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-clpc-green/25 transition hover:bg-clpc-green-light"
+        >
+          Escribir a {siteConfig.email}
+        </a>
+        <a
+          href={siteConfig.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/15"
+        >
+          Seguir en LinkedIn ↗
+        </a>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mx-auto w-full max-w-6xl px-6 py-6 text-center text-xs text-slate-400">
+      © {new Date().getFullYear()} {siteConfig.name} ({siteConfig.shortName}) · {siteConfig.address}, {siteConfig.city}
+    </footer>
+  </body>
+</html>
