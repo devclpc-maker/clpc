@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-clpc-navy: #232b76;
-  --color-clpc-navy-dark: #14194a;
-  --color-clpc-navy-deep: #0b0f33;
+  --color-clpc-navy: #991b1b;
+  --color-clpc-navy-dark: #7f1d1d;
+  --color-clpc-navy-deep: #450a0a;
   --color-clpc-green: #7bb82d;
   --color-clpc-green-light: #8cc63f;
   --color-clpc-earth: #8c5230;
@@ -27,7 +27,7 @@
   dialog::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
-    background-color: rgba(11, 15, 51, 0.58);
+    background-color: rgba(69, 10, 10, 0.58);
     backdrop-filter: blur(4px);
   }
 }
