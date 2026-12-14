@@ -19,13 +19,13 @@ export interface PopupConfig {
 }
 
 export const popupConfig: PopupConfig = {
-  id: 'encuentro-cnclp-2026',
-  active: false,
-  eyebrow: 'Aviso Institucional CLPC',
-  title: '3º Encuentro Nacional de Comunidades Logísticas Portuarias',
-  body: 'Coquimbo reunió a las comunidades logísticas portuarias del país junto a CNCLP, Empresa Portuaria Coquimbo y Conecta Logística para fortalecer el trabajo colaborativo.',
-  ctaText: 'Leer resumen',
-  ctaHref: '/noticias/tercer-encuentro-nacional-comunidades-logisticas',
+  id: 'saludo-navidad-2026',
+  active: true,
+  eyebrow: '🎄 Felices Fiestas · CLPC',
+  title: '¡Feliz Navidad y Próspero Año Nuevo!',
+  body: 'La Comunidad Logística Portuaria de Coquimbo (CLPC) desea a todos sus socios, colaboradores y familias unas felices fiestas y un 2027 lleno de trabajo colaborativo y desarrollo sustentable para nuestro puerto.',
+  ctaText: 'Contáctanos',
+  ctaHref: '/contacto',
   secondaryText: 'Cerrar',
   expiresAt: '2026-12-31',
 };
