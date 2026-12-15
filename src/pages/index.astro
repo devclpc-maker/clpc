@@ -9,21 +9,21 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
 ---
 
 <BaseLayout>
-  <!-- HERO WITH LIVE REAL AIS MAP BACKGROUND -->
-  <section class="relative min-h-[540px] overflow-hidden bg-clpc-navy-deep sm:min-h-[600px]">
-    <!-- Live MarineTraffic AIS Map (full-bleed, satellite view, bay shifted to right half) -->
+  <!-- HERO WITH LIVE REAL AIS MAP BACKGROUND (Desktop) & CLEAN NAVY HERO (Mobile/Tablet) -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-clpc-navy-deep via-clpc-navy to-clpc-navy-dark lg:min-h-[600px]">
+    <!-- Live MarineTraffic AIS Map (Desktop only so mobile touch-scroll stays smooth) -->
     <iframe
       title="Mapa AIS satelital en tiempo real del Puerto de Coquimbo"
       src="https://www.marinetraffic.com/en/ais/embed/zoom:13/centery:-29.9533/centerx:-71.3550/maptype:4/shownames:true/mmsi:0/shipid:0/fleet:/fleet_id:/vtypes:/showmenu:false/remember:false"
-      class="absolute -top-9 left-0 h-[calc(100%+4.5rem)] w-full border-0"
+      class="hidden lg:block absolute -top-9 left-0 h-[calc(100%+4.5rem)] w-full border-0"
       loading="eager"
     ></iframe>
 
-    <!-- Responsive overlay: strong uniform readability on mobile/tablet, smooth left-to-right fade on desktop -->
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-clpc-navy-deep/92 via-clpc-navy-deep/80 to-clpc-navy-deep/55 lg:bg-gradient-to-r lg:from-clpc-navy-deep lg:from-35% lg:via-clpc-navy-deep/75 lg:via-55% lg:to-transparent"></div>
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-clpc-navy-deep/65 via-transparent to-clpc-navy-deep/25"></div>
+    <!-- Smooth navy gradient fading cleanly in the middle of the Hero (Desktop) -->
+    <div class="hidden lg:block pointer-events-none absolute inset-0 bg-gradient-to-r from-clpc-navy-deep from-35% via-clpc-navy-deep/75 via-55% to-transparent"></div>
+    <div class="hidden lg:block pointer-events-none absolute inset-0 bg-gradient-to-t from-clpc-navy-deep/65 via-transparent to-clpc-navy-deep/25"></div>
 
-    <div class="pointer-events-none relative z-10 mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6 sm:pt-24 sm:pb-28 lg:px-8 lg:py-32">
+    <div class="pointer-events-none relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
       <div class="pointer-events-auto max-w-2xl">
         <span class="inline-flex items-center gap-2 rounded-full bg-clpc-green/20 px-4 py-1.5 text-sm font-semibold text-clpc-green-light backdrop-blur-sm">
           <span class="h-2 w-2 rounded-full bg-clpc-green animate-pulse"></span>
