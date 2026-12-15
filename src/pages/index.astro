@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig, keyMetrics } from '../data/site';
 import { newsItems } from '../data/news';
 import { workingGroups } from '../data/workingGroups';
+import CoquimboDigitalTwin from '../components/CoquimboDigitalTwin.astro';
+import AisRadarSection from '../components/AisRadarSection.astro';
 
 const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
 ---
@@ -10,33 +12,37 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
 <BaseLayout>
   <!-- HERO -->
   <section class="relative overflow-hidden bg-gradient-to-br from-clpc-navy-deep via-clpc-navy to-clpc-navy-dark">
-    <div class="absolute inset-0 bg-[url('/images/logo-clpc.png')] bg-[length:320px] bg-right-bottom bg-no-repeat opacity-[0.04]"></div>
-    <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
-      <div class="max-w-3xl">
-        <span class="inline-flex items-center gap-2 rounded-full bg-clpc-green/15 px-4 py-1.5 text-sm font-semibold text-clpc-green-light">
-          <span class="h-2 w-2 rounded-full bg-clpc-green animate-pulse"></span>
-          Puerto de Coquimbo · Región de Coquimbo, Chile
-        </span>
-        <h1 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-          {siteConfig.name}
-        </h1>
-        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-          {siteConfig.tagline}
-        </p>
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a
-            href="/nosotros"
-            class="inline-flex items-center gap-2 rounded-xl bg-clpc-green px-6 py-3.5 text-base font-bold text-slate-950 shadow-lg shadow-clpc-green/25 transition hover:bg-clpc-green-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clpc-green"
-          >
-            Conocer la CLPC
-            <span aria-hidden="true">→</span>
-          </a>
-          <a
-            href="/contacto"
-            class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-base font-semibold text-white backdrop-blur transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            Contactar
-          </a>
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 rounded-full bg-clpc-green/15 px-4 py-1.5 text-sm font-semibold text-clpc-green-light">
+            <span class="h-2 w-2 rounded-full bg-clpc-green animate-pulse"></span>
+            Puerto de Coquimbo · Región de Coquimbo, Chile
+          </span>
+          <h1 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+            {siteConfig.name}
+          </h1>
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+            {siteConfig.tagline}
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href="/nosotros"
+              class="inline-flex items-center gap-2 rounded-xl bg-clpc-green px-6 py-3.5 text-base font-bold text-slate-950 shadow-lg shadow-clpc-green/25 transition hover:bg-clpc-green-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clpc-green"
+            >
+              Conocer la CLPC
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#radar-ais"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-base font-semibold text-white backdrop-blur transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Ver Radar AIS
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <CoquimboDigitalTwin />
         </div>
       </div>
     </div>
@@ -114,6 +120,9 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
       </div>
     </div>
   </section>
+
+  <!-- LIVE AIS RADAR & ITINERARIES -->
+  <AisRadarSection />
 
   <!-- FEATURED NEWS -->
   <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">

@@ -1,0 +1,99 @@
+---
+// Digital Twin animado de la Bahía de Coquimbo para el Hero
+---
+
+<div class="relative overflow-hidden rounded-3xl border border-white/15 bg-slate-950/75 p-4 shadow-2xl backdrop-blur-md">
+  <!-- Header bar -->
+  <div class="flex items-center justify-between border-b border-white/10 pb-3 text-xs">
+    <div class="flex items-center gap-2">
+      <span class="h-2 w-2 rounded-full bg-clpc-green animate-pulse"></span>
+      <span class="font-bold tracking-wider text-white uppercase">Digital Twin · Bahía de Coquimbo</span>
+    </div>
+    <span class="font-mono text-[11px] text-slate-400">29.95° S · 71.34° W</span>
+  </div>
+
+  <!-- Interactive SVG Bay & Vessels -->
+  <div class="relative mt-3">
+    <svg
+      viewBox="0 0 460 300"
+      class="w-full h-auto rounded-2xl bg-[#071124]"
+      role="img"
+      aria-label="Visualización digital de la Bahía de Coquimbo con naves de carga y cruceros"
+    >
+      <defs>
+        <radialGradient id="radar-glow" cx="55%" cy="55%" r="55%">
+          <stop offset="0%" stop-color="#7bb82d" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#071124" stop-opacity="0" />
+        </radialGradient>
+        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+        </pattern>
+      </defs>
+
+      <!-- Background grid & radar glow -->
+      <rect width="460" height="300" fill="url(#grid)" />
+      <rect width="460" height="300" fill="url(#radar-glow)" />
+
+      <!-- Radar rings -->
+      <circle cx="240" cy="170" r="55" fill="none" stroke="#7bb82d" stroke-opacity="0.18" stroke-dasharray="3 4" />
+      <circle cx="240" cy="170" r="105" fill="none" stroke="#38bdf8" stroke-opacity="0.14" stroke-dasharray="4 6" />
+      <circle cx="240" cy="170" r="155" fill="none" stroke="#38bdf8" stroke-opacity="0.08" />
+
+      <!-- Rotating radar sweep -->
+      <g transform="translate(240, 170)">
+        <path d="M0,0 L140,-45 A148,148 0 0,1 145,25 Z" fill="#7bb82d" opacity="0.12">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite" />
+        </path>
+      </g>
+
+      <!-- Coquimbo coastline & pier -->
+      <path d="M0 300 L0 120 Q45 140 80 185 Q120 230 185 245 L250 250 L250 262 L180 262 Q150 278 135 300 Z" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <rect x="175" y="242" width="72" height="10" rx="2" fill="#8c5230" />
+
+      <!-- Maritime approach routes -->
+      <path d="M430 55 Q330 115 245 225" fill="none" stroke="#7bb82d" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55" />
+      <path d="M445 170 Q345 190 255 242" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55" />
+
+      <!-- Animated Cargo Vessel (Green) -->
+      <g>
+        <animateMotion dur="11s" repeatCount="indefinite" path="M420 62 Q325 120 250 220" />
+        <circle cx="0" cy="0" r="10" fill="#7bb82d" opacity="0.25">
+          <animate attributeName="r" values="8;16;8" dur="2.5s" repeatCount="indefinite" />
+        </circle>
+        <polygon points="-7,-4 9,0 -7,4 -4,0" fill="#8cc63f" stroke="#ffffff" stroke-width="1" />
+      </g>
+
+      <!-- Animated Cruise Ship (Gold) -->
+      <g>
+        <animateMotion dur="14s" repeatCount="indefinite" path="M435 172 Q345 192 262 240" />
+        <circle cx="0" cy="0" r="10" fill="#fbbf24" opacity="0.25">
+          <animate attributeName="r" values="8;15;8" dur="3s" repeatCount="indefinite" />
+        </circle>
+        <polygon points="-8,-4 10,0 -8,4 -5,0" fill="#fbbf24" stroke="#ffffff" stroke-width="1" />
+      </g>
+
+      <!-- Terminal Node -->
+      <circle cx="242" cy="245" r="5" fill="#ffffff" />
+      <circle cx="242" cy="245" r="9" fill="none" stroke="#ffffff" stroke-opacity="0.4" />
+      <text x="168" y="282" fill="#cbd5e1" font-size="10" font-family="monospace" font-weight="bold">TERMINAL TPC / EPCO</text>
+    </svg>
+  </div>
+
+  <!-- Legend / Telemetry footer -->
+  <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
+    <div class="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+      <div class="flex items-center gap-1.5 font-semibold text-clpc-green-light">
+        <span class="h-2 w-2 rounded-full bg-clpc-green"></span>
+        Carga & Fruta
+      </div>
+      <p class="mt-0.5 text-[11px] text-slate-300">+72.000 t temporada estival</p>
+    </div>
+    <div class="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+      <div class="flex items-center gap-1.5 font-semibold text-amber-300">
+        <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+        Cruceros 2026–2027
+      </div>
+      <p class="mt-0.5 text-[11px] text-slate-300">Recalado doble · 18 Ene</p>
+    </div>
+  </div>
+</div>

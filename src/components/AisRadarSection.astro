@@ -1,0 +1,83 @@
+---
+import { vesselItineraries } from '../data/vessels';
+
+const statusBadge: Record<string, string> = {
+  'En ruta': 'bg-clpc-green/15 text-clpc-green',
+  'Programado': 'bg-amber-100 text-amber-800',
+  'En muelle': 'bg-clpc-navy/10 text-clpc-navy',
+};
+---
+
+<section id="radar-ais" class="bg-clpc-surface py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-sm font-bold tracking-wider text-clpc-green uppercase">Monitoreo Marítimo</h2>
+        <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          Radar AIS en Vivo e Itinerarios
+        </p>
+        <p class="mt-2 max-w-2xl text-sm text-slate-600">
+          Visualiza en tiempo real las embarcaciones que navegan frente a la Bahía de Coquimbo y los próximos arribos
+          de carga y cruceros.
+        </p>
+      </div>
+      <a
+        href="https://www.vesselfinder.com/?p=CLCOQ"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-clpc-navy shadow-xs transition hover:border-clpc-navy"
+      >
+        Abrir en VesselFinder ↗
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-12">
+      <!-- Live AIS Map -->
+      <div class="lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-md">
+          <iframe
+            title="Mapa AIS en vivo del Puerto de Coquimbo"
+            src="https://www.vesselfinder.com/aismap?zoom=12&lat=-29.9533&lon=-71.3395&width=100%25&height=420&names=true&mmsi=0&imo=0&track=false&fleet=&fleet_name=&fleet_hide_old_positions=false&clicktoact=false&store_pos=false&ra=false"
+            class="h-[420px] w-full border-0"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Upcoming Itineraries -->
+      <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <h3 class="text-base font-bold text-slate-900">Próximos Itinerarios</h3>
+            <span class="text-xs font-semibold text-clpc-navy">Puerto de Coquimbo</span>
+          </div>
+          <ul class="mt-4 divide-y divide-slate-100">
+            {
+              vesselItineraries.map((v) => (
+                <li class="py-3.5 first:pt-0 last:pb-0">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold text-slate-900">{v.name}</p>
+                      <p class="mt-0.5 text-xs text-slate-500">
+                        {v.type} · {v.originOrDestination}
+                      </p>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <span class={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusBadge[v.status] || 'bg-slate-100 text-slate-700'}`}>
+                        {v.status}
+                      </span>
+                      <p class="mt-1 text-xs font-medium text-slate-400">{v.eta}</p>
+                    </div>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <p class="mt-6 border-t border-slate-100 pt-3 text-xs text-slate-400">
+          Información referencial de temporada. Actualizable desde <code class="text-slate-600">src/data/vessels.ts</code>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
