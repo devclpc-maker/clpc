@@ -11,16 +11,16 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
 <BaseLayout>
   <!-- HERO WITH LIVE REAL AIS MAP BACKGROUND -->
   <section class="relative min-h-[540px] overflow-hidden bg-clpc-navy-deep sm:min-h-[600px]">
-    <!-- Live MarineTraffic AIS Map (full-bleed, satellite view) -->
+    <!-- Live MarineTraffic AIS Map (full-bleed, satellite view, bay shifted to right half) -->
     <iframe
       title="Mapa AIS satelital en tiempo real del Puerto de Coquimbo"
-      src="https://www.marinetraffic.com/en/ais/embed/zoom:13/centery:-29.9533/centerx:-71.3395/maptype:4/shownames:true/mmsi:0/shipid:0/fleet:/fleet_id:/vtypes:/showmenu:false/remember:false"
+      src="https://www.marinetraffic.com/en/ais/embed/zoom:13/centery:-29.9533/centerx:-71.3550/maptype:4/shownames:true/mmsi:0/shipid:0/fleet:/fleet_id:/vtypes:/showmenu:false/remember:false"
       class="absolute -top-9 left-0 h-[calc(100%+4.5rem)] w-full border-0"
       loading="eager"
     ></iframe>
 
-    <!-- Smooth full-width navy gradient overlay (no hard seam) -->
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-clpc-navy-deep/90 via-clpc-navy-deep/65 to-clpc-navy-deep/20"></div>
+    <!-- Smooth navy gradient fading cleanly in the middle of the Hero -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-clpc-navy-deep from-35% via-clpc-navy-deep/75 via-55% to-transparent"></div>
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-clpc-navy-deep/65 via-transparent to-clpc-navy-deep/25"></div>
 
     <div class="pointer-events-none relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
