@@ -26,7 +26,7 @@ export const siteConfig: SiteConfig = {
   foundedDate: '26 de septiembre de 2017',
   address: 'Juan Melgarejo 678',
   city: 'Coquimbo, Región de Coquimbo, Chile',
-  email: 'devclpc@gmail.com',
+  email: 'contacto@clpc.cl',
   linkedinUrl:
     'https://www.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo/',
   contactFormEndpoint: 'https://api.web3forms.com/submit',

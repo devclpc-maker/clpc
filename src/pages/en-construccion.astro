@@ -79,6 +79,40 @@ import { siteConfig } from '../data/site';
           <circle cx="520" cy="35" r="1.2" fill="#fff" opacity="0.6" />
           <circle cx="690" cy="50" r="1.5" fill="#fff" opacity="0.5" />
 
+          <!-- Animated Santa, Sleigh & Reindeer -->
+          <g opacity="0.92">
+            <animateTransform attributeName="transform" type="translate" from="-220 18" to="860 6" dur="14s" repeatCount="indefinite" />
+            <!-- Sleigh -->
+            <path d="M18 32 L54 32 Q62 32 64 25 L66 22 L56 22 L53 27 L24 27 L20 18 L14 18 Z" fill="#dc2626" />
+            <path d="M12 36 Q38 38 66 34" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+            <!-- Gift sack -->
+            <circle cx="28" cy="22" r="6" fill="#7bb82d" />
+            <!-- Santa (Viejo Pascuero) -->
+            <circle cx="42" cy="18" r="4.5" fill="#fde68a" />
+            <path d="M36 27 Q42 20 48 27 Z" fill="#dc2626" />
+            <path d="M38 15 L42 8 L47 15 Z" fill="#dc2626" />
+            <circle cx="42" cy="8" r="1.6" fill="#ffffff" />
+            <!-- Reins -->
+            <line x1="60" y1="24" x2="128" y2="24" stroke="#fbbf24" stroke-width="1" opacity="0.75" />
+            <!-- Reindeer 1 -->
+            <g transform="translate(82, 16)">
+              <ellipse cx="10" cy="10" rx="8" ry="4" fill="#a16207" />
+              <line x1="6" y1="13" x2="4" y2="19" stroke="#a16207" stroke-width="1.8" />
+              <line x1="14" y1="13" x2="17" y2="19" stroke="#a16207" stroke-width="1.8" />
+              <circle cx="19" cy="6" r="3" fill="#a16207" />
+              <path d="M18 3 L16 -2 M19 3 L21 -2" stroke="#fde68a" stroke-width="1.2" />
+            </g>
+            <!-- Reindeer 2 (lead with red nose) -->
+            <g transform="translate(114, 14)">
+              <ellipse cx="10" cy="10" rx="8" ry="4" fill="#b45309" />
+              <line x1="6" y1="13" x2="4" y2="19" stroke="#b45309" stroke-width="1.8" />
+              <line x1="14" y1="13" x2="17" y2="19" stroke="#b45309" stroke-width="1.8" />
+              <circle cx="19" cy="6" r="3" fill="#b45309" />
+              <circle cx="22.5" cy="6" r="1.4" fill="#ef4444" />
+              <path d="M18 3 L16 -2 M19 3 L21 -2" stroke="#fde68a" stroke-width="1.2" />
+            </g>
+          </g>
+
           <!-- Coquimbo Hills & Cruz del Tercer Milenio -->
           <path d="M0 230 L0 165 Q90 120 190 155 Q290 185 400 170 L400 230 Z" fill="#1e1b2e" opacity="0.9" />
           <!-- Cruz del Tercer Milenio silhouette on the hill -->
