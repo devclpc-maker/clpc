@@ -11,17 +11,17 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
 <BaseLayout>
   <!-- HERO WITH LIVE REAL AIS MAP BACKGROUND -->
   <section class="relative min-h-[540px] overflow-hidden bg-clpc-navy-deep sm:min-h-[600px]">
-    <!-- Live VesselFinder AIS Map -->
+    <!-- Live VesselFinder AIS Map (zoomed into Puerto de Coquimbo, shifted right) -->
     <iframe
       title="Mapa AIS en tiempo real del Puerto de Coquimbo"
-      src="https://www.vesselfinder.com/aismap?zoom=12&lat=-29.9533&lon=-71.3395&width=100%25&height=650&names=true&mmsi=0&imo=0&track=true&fleet=&fleet_name=&fleet_hide_old_positions=false&clicktoact=false&store_pos=false&ra=false"
-      class="absolute inset-0 h-full w-full border-0"
+      src="https://www.vesselfinder.com/aismap?zoom=14&lat=-29.9533&lon=-71.3480&width=100%25&height=650&names=true&mmsi=0&imo=0&track=true&fleet=&fleet_name=&fleet_hide_old_positions=false&clicktoact=false&store_pos=false&ra=false"
+      class="absolute inset-0 h-full w-full border-0 lg:left-[32%] lg:w-[68%]"
       loading="eager"
     ></iframe>
 
-    <!-- Dark navy gradient overlay for crisp text readability -->
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-clpc-navy-deep/95 via-clpc-navy-deep/80 to-clpc-navy-deep/35"></div>
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-clpc-navy-deep/70 via-transparent to-clpc-navy-deep/40"></div>
+    <!-- Dark navy gradient overlay for crisp text readability on the left, clear map on the right -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-clpc-navy-deep via-clpc-navy-deep/90 lg:via-clpc-navy-deep/45 to-transparent"></div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-clpc-navy-deep/70 via-transparent to-clpc-navy-deep/30"></div>
 
     <div class="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
       <div class="max-w-2xl">
