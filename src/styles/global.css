@@ -19,6 +19,15 @@
     font-family: var(--font-sans);
   }
 
+  /* Puntero navideño (gorro de Navidad) */
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 4 L20 11 L13 14 L10 21 Z' fill='%23dc2626' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='11' r='2.5' fill='%23ffffff'/%3E%3Crect x='2' y='19' width='11' height='3.5' rx='1.7' transform='rotate(-45 7.5 20.7)' fill='%23ffffff'/%3E%3C/svg%3E") 4 4, auto;
+  }
+
+  a, button, [role="button"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpolygon points='14,2 17,10 26,10 19,15 21,24 14,19 7,24 9,15 2,10 11,10' fill='%23fbbf24' stroke='%23991b1b' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 14 2, pointer;
+  }
+
   /* Prevent page scroll chaining under modal <dialog> */
   dialog:modal {
     overscroll-behavior: contain;
