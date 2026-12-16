@@ -10,7 +10,7 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
 
 <BaseLayout>
   <!-- HERO WITH LIVE REAL AIS MAP BACKGROUND (Desktop) & CLEAN NAVY HERO (Mobile/Tablet) -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-clpc-navy-deep via-clpc-navy to-clpc-navy-dark lg:min-h-[600px]">
+  <section class="relative overflow-hidden bg-gradient-to-br from-clpc-navy-deep via-clpc-navy to-clpc-navy-dark lg:flex lg:min-h-[76vh] lg:items-center">
     <!-- Live MarineTraffic AIS Map (Desktop only so mobile touch-scroll stays smooth) -->
     <iframe
       title="Mapa AIS satelital en tiempo real del Puerto de Coquimbo"
@@ -22,7 +22,7 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
     <!-- Wide, organic navy fade from left to transparent -->
     <div class="hidden lg:block pointer-events-none absolute inset-0 bg-gradient-to-r from-clpc-navy-deep from-25% via-clpc-navy-deep/70 via-50% to-transparent to-80%"></div>
 
-    <div class="pointer-events-none relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
+    <div class="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
       <div class="pointer-events-auto max-w-2xl">
         <span class="inline-flex items-center gap-2 rounded-full bg-clpc-green/20 px-4 py-1.5 text-sm font-semibold text-clpc-green-light backdrop-blur-sm">
           <span class="h-2 w-2 rounded-full bg-clpc-green animate-pulse"></span>
@@ -69,7 +69,7 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
   </section>
 
   <!-- ABOUT PREVIEW -->
-  <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+  <section class="mx-auto max-w-7xl px-4 pt-14 pb-20 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-3xl text-center">
       <h2 class="text-sm font-bold tracking-wider text-clpc-green uppercase">Sobre la CLPC</h2>
       <p class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
