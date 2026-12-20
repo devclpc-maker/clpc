@@ -38,6 +38,16 @@ const { article } = Astro.props;
   </section>
 
   <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    {article.image && (
+      <figure class="mb-10 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+        <img
+          src={article.image}
+          alt={article.title}
+          class="w-full h-auto object-cover"
+          loading="eager"
+        />
+      </figure>
+    )}
     <div class="prose prose-lg prose-slate mx-auto max-w-none">
       {article.content.map((paragraph: string) => <p>{paragraph}</p>)}
 
