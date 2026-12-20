@@ -9,6 +9,15 @@ export interface DocumentItem {
 
 export const documentItems: DocumentItem[] = [
   {
+    title: 'Boletín Informativo CLPC — Noviembre 2026',
+    author: 'Comunidad Logística Portuaria Coquimbo (CLPC)',
+    year: '2026',
+    category: 'Boletín',
+    description:
+      'Informativo mensual con los hitos más importantes ocurridos durante noviembre: Plan Logística Colaborativa 2026-2027, 3° Encuentro Nacional de Comunidades Logísticas, XI SIOP 2026, visita académica de Tucumán y temporada de cruceros.',
+    fileUrl: '/docs/boletin-clpc-noviembre-2026.pdf',
+  },
+  {
     title: 'Política Nacional Logística Portuaria: Consolidado de diagnósticos y propuestas',
     author: 'Subsecretaría de Transportes / MTT / MINECON',
     year: '2023',
