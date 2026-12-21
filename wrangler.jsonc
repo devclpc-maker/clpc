@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "clpc",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-20",
+  "d1_databases": [
+    {
+      "binding": "NEWSLETTER_DB",
+      "database_name": "clpc-newsletter",
+      "database_id": "cac633ac-fe0e-4492-a724-96ed17ac8679",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
