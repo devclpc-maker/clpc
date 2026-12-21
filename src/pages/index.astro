@@ -144,26 +144,30 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
       </div>
 
       <form
-        action={`mailto:${siteConfig.email}`}
-        method="get"
-        enctype="text/plain"
+        id="newsletter-form"
         class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center"
-        onsubmit={`event.preventDefault(); const input = this.querySelector('input[type="email"]'); const email = input && input.value ? input.value.trim() : ''; if (!email) return; window.location.href = 'mailto:${siteConfig.email}?subject=' + encodeURIComponent('Suscripción al Boletín CLPC') + '&body=' + encodeURIComponent('Hola, quiero suscribirme al Boletín Informativo CLPC con el correo: ' + email);`}
       >
+        <label class="sr-only" for="newsletter-email">Correo electrónico para suscribirse al boletín</label>
         <input
+          id="newsletter-email"
           type="email"
           name="email"
           required
+          autocomplete="email"
+          maxlength="254"
           placeholder="tu@correo.cl"
           aria-label="Correo electrónico para suscribirse al boletín"
           class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-clpc-navy focus:outline-none focus:ring-2 focus:ring-clpc-navy/20 sm:w-64"
         />
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
         <button
+          id="newsletter-submit"
           type="submit"
-          class="inline-flex shrink-0 items-center justify-center rounded-xl bg-clpc-green px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-clpc-green-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clpc-green cursor-pointer"
+          class="inline-flex shrink-0 items-center justify-center rounded-xl bg-clpc-green px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-clpc-green-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clpc-green cursor-pointer disabled:cursor-wait disabled:opacity-60"
         >
           Suscribirse al Boletín
         </button>
+        <p id="newsletter-status" class="text-xs sm:absolute sm:mt-14" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -250,6 +254,41 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
   </section>
 
   <script>
+    const newsletterForm = document.getElementById('newsletter-form') as HTMLFormElement | null;
+    const newsletterStatus = document.getElementById('newsletter-status');
+    const newsletterSubmit = document.getElementById('newsletter-submit') as HTMLButtonElement | null;
+
+    newsletterForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!newsletterForm.reportValidity() || !newsletterSubmit || !newsletterStatus) return;
+      const formData = new FormData(newsletterForm);
+      newsletterSubmit.disabled = true;
+      newsletterSubmit.textContent = 'Enviando…';
+      newsletterStatus.textContent = '';
+      newsletterStatus.className = 'text-xs sm:absolute sm:mt-14';
+      try {
+        const response = await fetch('/api/newsletter/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: String(formData.get('email') || ''),
+            website: String(formData.get('website') || ''),
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'No fue posible procesar tu suscripción.');
+        newsletterStatus.textContent = result.message || 'Revisa tu correo para confirmar tu suscripción.';
+        newsletterStatus.classList.add('text-clpc-navy');
+        newsletterForm.reset();
+      } catch (error) {
+        newsletterStatus.textContent = error instanceof Error ? error.message : 'Ocurrió un error. Inténtalo nuevamente.';
+        newsletterStatus.classList.add('text-red-700');
+      } finally {
+        newsletterSubmit.disabled = false;
+        newsletterSubmit.textContent = 'Suscribirse al Boletín';
+      }
+    });
+
     const heroSection = document.getElementById('hero-ais-section');
     const heroMap = document.getElementById('hero-ais-map');
     const toggleBtn = document.getElementById('toggle-ais-map-btn');
