@@ -10,5 +10,8 @@
       "database_id": "cac633ac-fe0e-4492-a724-96ed17ac8679",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "vars": {
+    "NEWSLETTER_FROM": "Boletín CLPC <boletin@mail.clpc.cl>"
+  }
 }
