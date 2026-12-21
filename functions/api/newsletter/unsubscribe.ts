@@ -8,8 +8,7 @@ export const onRequestGet:PagesFunction<Env>=async({request,env})=>{
  return page("Desuscripción realizada","Tu correo fue retirado del boletín CLPC. No recibirás nuevos envíos.");
 };
 export const onRequestPost:PagesFunction<Env>=async({request,env})=>{
- const body=await request.formData().catch(()=>null);
- const token=String(body?.get("List-Unsubscribe")||"");
+ const token=new URL(request.url).searchParams.get("token")||"";
  if(!/^[a-f0-9]{64}$/.test(token)) return new Response("Solicitud inválida",{status:400});
  await env.NEWSLETTER_DB.prepare("UPDATE newsletter_subscribers SET status='unsubscribed',confirmation_token_hash=NULL,unsubscribed_at=?,updated_at=? WHERE unsubscribe_token_hash=?").bind(new Date().toISOString(),new Date().toISOString(),token).run();
  return new Response(null,{status:204});
