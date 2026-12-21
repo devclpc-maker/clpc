@@ -19,7 +19,7 @@ export interface BannerConfig {
 
 export const bannerConfig: BannerConfig = {
   id: 'temporada-fruta-cruceros-2026',
-  active: true,
+  active: false,
   variant: 'highlight',
   badge: 'Temporada 2026–2027',
   message:
