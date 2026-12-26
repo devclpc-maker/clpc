@@ -43,7 +43,8 @@ export const onRequestPost: PagesFunction<Env> = async ({request,env}) => {
   if (!env.NEWSLETTER_DB || !env.RESEND_API_KEY) return json({error:"El servicio de suscripción aún no está configurado."},503);
   const url = new URL(request.url), origin = request.headers.get("origin");
   if (url.protocol !== "https:" || !origin || origin !== url.origin) return json({error:"Origen de solicitud no permitido."},403);
-  if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) return json({error:"Tipo de contenido no permitido."},415);
+  const contentType = (request.headers.get("content-type") || "").split(";", 1)[0].trim().toLowerCase();
+  if (contentType !== "application/json") return json({error:"Tipo de contenido no permitido."},415);
   let body: {email?:unknown;website?:unknown};
   try { body = await readLimitedJson(request,2048); }
   catch { return json({error:"Solicitud inválida o demasiado grande."},400); }
