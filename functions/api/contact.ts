@@ -97,7 +97,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   // Honeypot: respond successfully without processing automated submissions.
   if (typeof body.website === "string" && body.website.trim()) return json({ ok: true });
 
-  const name = typeof body.name === "string" ? body.name.replace(/[\\u0000-\\u001F\\u007F]/g, " ").trim() : "";
+  const name = typeof body.name === "string" ? body.name.replace(/[\u0000-\u001F\u007F]/g, " ").trim() : "";
   const organization = typeof body.organization === "string" ? body.organization.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const topic = typeof body.topic === "string" ? body.topic.trim() : "";
