@@ -13,12 +13,6 @@
     <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
   </div>
 
-  <!-- Honeypot anti-spam -->
-  <div class="visually-hidden" aria-hidden="true">
-    <label for="botcheck">No completar este campo</label>
-    <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" />
-  </div>
-
   <div>
     <label for="contact-name" class="block text-sm font-semibold text-slate-800">
       Nombre completo <span class="text-red-600" aria-hidden="true">*</span>
@@ -29,6 +23,7 @@
       name="name"
       required
       minlength="2"
+      maxlength="100"
       autocomplete="name"
       enterkeyhint="next"
       data-error="contact-name-error"
@@ -48,6 +43,7 @@
       id="contact-org"
       name="organization"
       autocomplete="organization"
+      maxlength="120"
       enterkeyhint="next"
       class="clpc-input mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-900 transition focus:border-clpc-navy focus:outline-none focus:ring-2 focus:ring-clpc-navy/20"
     />
@@ -65,6 +61,7 @@
       id="contact-email"
       name="email"
       required
+      maxlength="254"
       autocomplete="email"
       autocorrect="off"
       autocapitalize="none"
@@ -112,6 +109,7 @@
       rows="4"
       required
       minlength="10"
+      maxlength="5000"
       data-error="contact-message-error"
       class="clpc-input mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 transition focus:border-clpc-navy focus:outline-none focus:ring-2 focus:ring-clpc-navy/20"
     ></textarea>
