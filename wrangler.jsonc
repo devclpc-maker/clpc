@@ -13,5 +13,20 @@
   ],
   "vars": {
     "NEWSLETTER_FROM": "Boletín CLPC <boletin@mail.clpc.cl>"
+  },
+  "env": {
+    "preview": {
+      "d1_databases": [
+        {
+          "binding": "NEWSLETTER_DB",
+          "database_name": "clpc-newsletter-preview",
+          "database_id": "0fb56cc5-3adb-477d-ac12-750dc2a179b7",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "vars": {
+        "NEWSLETTER_FROM": "Boletín CLPC <boletin@mail.clpc.cl>"
+      }
+    }
   }
 }
