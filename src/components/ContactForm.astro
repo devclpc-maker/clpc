@@ -138,7 +138,7 @@
     const linkError = (el: HTMLElement, shown: boolean) => {
       const errorId = el.dataset.error;
       if (!errorId) return;
-      const ids = (el.getAttribute('aria-describedby') || '').split(new RegExp('\\\\s+')).filter((id) => id && id !== errorId);
+      const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== errorId);
       if (shown) ids.push(errorId);
       if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
       else el.removeAttribute('aria-describedby');
