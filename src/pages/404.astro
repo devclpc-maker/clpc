@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+---
+
+<BaseLayout title={`Página no encontrada | ${siteConfig.shortName}`} description="La página que buscas no existe o cambió de dirección.">
+  <section class="bg-gradient-to-br from-clpc-navy-deep to-clpc-navy py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="text-lg font-bold text-clpc-green">Error 404</p>
+      <h1 class="mt-2 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Página no encontrada</h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-300">
+        La página que buscas no existe o cambió de dirección.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <h2 class="text-2xl font-bold text-slate-900">¿Qué quieres hacer?</h2>
+    <ul class="mt-6 space-y-4 text-lg">
+      <li><a href="/" class="font-semibold text-clpc-navy underline hover:text-clpc-green">Ir al inicio</a></li>
+      <li><a href="/noticias" class="font-semibold text-clpc-navy underline hover:text-clpc-green">Ver las noticias</a></li>
+      <li><a href="/contacto" class="font-semibold text-clpc-navy underline hover:text-clpc-green">Escribirnos</a></li>
+    </ul>
+  </section>
+</BaseLayout>
