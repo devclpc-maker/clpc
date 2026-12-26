@@ -1,27 +1,16 @@
 ---
-import { siteConfig } from '../data/site';
 
-const hasWeb3FormsKey = Boolean(siteConfig.web3formsAccessKey);
 ---
 
 <form
   id="clpc-contact-form"
-  action={siteConfig.contactFormEndpoint}
+  action="/api/contact"
   method="POST"
-  data-has-key={hasWeb3FormsKey ? 'true' : 'false'}
-  data-fallback-email={siteConfig.email}
   class="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
 >
-  {hasWeb3FormsKey && (
-    <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
-  )}
-  <input type="hidden" name="subject" value="Nuevo mensaje desde el sitio web de CLPC" />
-  <input type="hidden" name="from_name" value="Sitio Web CLPC" />
-
-  <!-- Honeypot anti-spam -->
   <div class="visually-hidden" aria-hidden="true">
-    <label for="botcheck">No completar este campo</label>
-    <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" />
+    <label for="contact-website">No completar este campo</label>
+    <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
   </div>
 
   <div>
@@ -34,6 +23,7 @@ const hasWeb3FormsKey = Boolean(siteConfig.web3formsAccessKey);
       name="name"
       required
       minlength="2"
+      maxlength="100"
       autocomplete="name"
       enterkeyhint="next"
       data-error="contact-name-error"
@@ -53,6 +43,7 @@ const hasWeb3FormsKey = Boolean(siteConfig.web3formsAccessKey);
       id="contact-org"
       name="organization"
       autocomplete="organization"
+      maxlength="120"
       enterkeyhint="next"
       class="clpc-input mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-900 transition focus:border-clpc-navy focus:outline-none focus:ring-2 focus:ring-clpc-navy/20"
     />
@@ -70,6 +61,7 @@ const hasWeb3FormsKey = Boolean(siteConfig.web3formsAccessKey);
       id="contact-email"
       name="email"
       required
+      maxlength="254"
       autocomplete="email"
       autocorrect="off"
       autocapitalize="none"
@@ -117,6 +109,7 @@ const hasWeb3FormsKey = Boolean(siteConfig.web3formsAccessKey);
       rows="4"
       required
       minlength="10"
+      maxlength="5000"
       data-error="contact-message-error"
       class="clpc-input mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 transition focus:border-clpc-navy focus:outline-none focus:ring-2 focus:ring-clpc-navy/20"
     ></textarea>
@@ -145,94 +138,56 @@ const hasWeb3FormsKey = Boolean(siteConfig.web3formsAccessKey);
     const linkError = (el: HTMLElement, shown: boolean) => {
       const errorId = el.dataset.error;
       if (!errorId) return;
-      const ids = (el.getAttribute('aria-describedby') || '')
-        .split(/\s+/)
-        .filter((id) => id && id !== errorId);
+      const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== errorId);
       if (shown) ids.push(errorId);
       if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
       else el.removeAttribute('aria-describedby');
     };
-
-    const syncAria = (el: EventTarget | null) => {
-      if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement)) {
-        return;
-      }
-      const invalid = el.matches(':user-invalid') || el.classList.contains('user-invalid-fallback');
-      el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
-      linkError(el, invalid);
+    const syncAria = (target: EventTarget | null) => {
+      if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement)) return;
+      const invalid = target.matches(':user-invalid') || target.classList.contains('user-invalid-fallback');
+      target.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      linkError(target, invalid);
     };
-
-    form.querySelectorAll('input, select, textarea').forEach((el) => {
-      if (el instanceof HTMLElement && el.dataset.error) {
-        el.setAttribute('aria-invalid', 'false');
-      }
+    form.querySelectorAll('input, select, textarea').forEach((element) => {
+      if (element instanceof HTMLElement && element.dataset.error) element.setAttribute('aria-invalid', 'false');
     });
-
-    form.addEventListener('blur', (e) => syncAria(e.target), true);
-    form.addEventListener('change', (e) => syncAria(e.target), true);
-    form.addEventListener('input', (e) => {
-      const target = e.target;
-      if (target instanceof HTMLElement && target.hasAttribute('aria-invalid')) {
-        syncAria(target);
-      }
+    form.addEventListener('blur', (event) => syncAria(event.target), true);
+    form.addEventListener('change', (event) => syncAria(event.target), true);
+    form.addEventListener('input', (event) => {
+      if (event.target instanceof HTMLElement && event.target.hasAttribute('aria-invalid')) syncAria(event.target);
     });
-    form.addEventListener('invalid', (e) => syncAria(e.target), true);
+    form.addEventListener('invalid', (event) => syncAria(event.target), true);
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
       if (!form.checkValidity()) {
-        const firstInvalid = form.querySelector(':invalid') as HTMLElement | null;
-        firstInvalid?.focus();
+        (form.querySelector(':invalid') as HTMLElement | null)?.focus();
         return;
       }
-
-      const hasKey = form.dataset.hasKey === 'true';
-      const fallbackEmail = form.dataset.fallbackEmail || 'contacto@clpc.cl';
-      const formData = new FormData(form);
-
-      if (!hasKey) {
-        const name = encodeURIComponent(String(formData.get('name') || ''));
-        const org = encodeURIComponent(String(formData.get('organization') || 'No indicada'));
-        const email = encodeURIComponent(String(formData.get('email') || ''));
-        const topic = encodeURIComponent(String(formData.get('topic') || 'Consulta'));
-        const msg = encodeURIComponent(String(formData.get('message') || ''));
-        const subject = encodeURIComponent(`[Web CLPC] ${decodeURIComponent(topic)} - ${decodeURIComponent(name)}`);
-        const body = encodeURIComponent(
-          `Nombre: ${decodeURIComponent(name)}\nEmpresa/Institución: ${decodeURIComponent(org)}\nCorreo: ${decodeURIComponent(email)}\nMotivo: ${decodeURIComponent(topic)}\n\nMensaje:\n${decodeURIComponent(msg)}`
-        );
-        window.location.href = `mailto:${fallbackEmail}?subject=${subject}&body=${body}`;
-        if (statusBox) {
-          statusBox.className = 'rounded-xl bg-clpc-navy/10 p-4 text-sm font-medium text-clpc-navy';
-          statusBox.textContent = `Abriendo tu cliente de correo para enviar el mensaje a ${fallbackEmail}.`;
-        }
-        return;
-      }
-
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Enviando...';
       }
-
+      if (statusBox) statusBox.className = 'hidden';
       try {
+        const payload = Object.fromEntries(new FormData(form).entries());
         const response = await fetch(form.action, {
           method: 'POST',
-          body: formData,
-          headers: { Accept: 'application/json' },
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
         });
         const result = await response.json();
-        if (response.ok && result.success) {
-          form.reset();
-          if (statusBox) {
-            statusBox.className = 'rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm font-medium text-emerald-800';
-            statusBox.textContent = 'Mensaje enviado correctamente. Nos pondremos en contacto contigo pronto.';
-          }
-        } else {
-          throw new Error(result.message || 'No se pudo enviar el mensaje.');
-        }
-      } catch {
+        if (!response.ok || !result.ok) throw new Error(result.error || 'No se pudo enviar el mensaje.');
+        form.reset();
         if (statusBox) {
-          statusBox.className = 'rounded-xl bg-red-50 border border-red-200 p-4 text-sm font-medium text-red-800';
-          statusBox.textContent = `Hubo un problema al enviar. También puedes escribir directamente a ${fallbackEmail}.`;
+          statusBox.className = 'rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800';
+          statusBox.textContent = result.message || 'Mensaje enviado correctamente. Nos pondremos en contacto contigo pronto.';
+        }
+      } catch (error) {
+        if (statusBox) {
+          statusBox.className = 'rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800';
+          statusBox.textContent = error instanceof Error ? error.message : 'Hubo un problema al enviar. También puedes escribir a contacto@clpc.cl.';
         }
       } finally {
         if (submitBtn) {

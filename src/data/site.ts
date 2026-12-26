@@ -8,12 +8,6 @@ export interface SiteConfig {
   city: string;
   email: string;
   linkedinUrl: string;
-  /**
-   * URL del endpoint para envío de formulario de contacto sin BD (ej. Web3Forms / Formspree).
-   * Reemplaza access_key en el formulario o coloca tu endpoint de Formspree aquí.
-   */
-  contactFormEndpoint: string;
-  web3formsAccessKey: string;
 }
 
 export const siteConfig: SiteConfig = {
@@ -29,8 +23,6 @@ export const siteConfig: SiteConfig = {
   email: 'contacto@clpc.cl',
   linkedinUrl:
     'https://www.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo/',
-  contactFormEndpoint: 'https://api.web3forms.com/submit',
-  web3formsAccessKey: '',
 };
 
 export interface KeyMetric {
