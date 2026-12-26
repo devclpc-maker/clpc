@@ -77,7 +77,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (url.protocol !== "https:" || !origin || origin !== url.origin) {
     return json({ error: "Origen de solicitud no permitido." }, 403);
   }
-  if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) {
+  const contentType = (request.headers.get("content-type") || "").split(";", 1)[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
     return json({ error: "Tipo de contenido no permitido." }, 415);
   }
 
