@@ -3,6 +3,7 @@ interface Env {
   RESEND_API_KEY: string;
   NEWSLETTER_FROM?: string;
   CONTACT_TO?: string;
+  RATE_LIMIT_HMAC_SECRET?: string;
 }
 
 const responseHeaders = {
@@ -19,13 +20,15 @@ const responseHeaders = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: responseHeaders });
 
-const encoder = new TextEncoder();
-
-async function sha256(value: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", encoder.encode(value));
-  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+async function hmacRateKey(secret: string | undefined, value: string): Promise<string> {
+  if (!secret || secret.length < 32) throw new Error("RATE_LIMIT_HMAC_SECRET is not configured");
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(signature), byte => byte.toString(16).padStart(2, "0")).join("");
 }
-
+async function pruneRateLimits(db: D1Database) {
+  await db.prepare("DELETE FROM newsletter_rate_limits WHERE bucket_key IN (SELECT bucket_key FROM newsletter_rate_limits WHERE window_started_at < ? LIMIT 200)").bind(Date.now() - 86400000).run();
+}
 async function readLimitedJson(request: Request, maxBytes: number) {
   const declaredLength = Number(request.headers.get("content-length") || 0);
   if (declaredLength > maxBytes || !request.body) throw new Error("invalid_size");
@@ -124,8 +127,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   try {
     const ip = request.headers.get("cf-connecting-ip") || "unknown";
     const [ipHash, emailHash] = await Promise.all([
-      sha256(`contact:ip:${ip}`),
-      sha256(`contact:email:${email}`),
+      hmacRateKey(env.RATE_LIMIT_HMAC_SECRET, `contact:ip:${ip}`),
+      hmacRateKey(env.RATE_LIMIT_HMAC_SECRET, `contact:email:${email}`),
     ]);
 
     if (!await consumeLimit(env.NEWSLETTER_DB, `contact:ip:${ipHash}`, 5, 900000)) {
@@ -135,10 +138,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       return json({ error: "Se alcanzó el límite de mensajes para este correo. Inténtalo más tarde." }, 429);
     }
 
-    // Keep the shared rate-limit table bounded without storing raw IP addresses or emails.
-    await env.NEWSLETTER_DB.prepare(
-      "DELETE FROM newsletter_rate_limits WHERE window_started_at < ?"
-    ).bind(Date.now() - 86400000).run();
+    await pruneRateLimits(env.NEWSLETTER_DB);
   } catch (error) {
     console.error("Contact rate limit failed", error);
     return json({ error: "No fue posible procesar el mensaje en este momento." }, 503);

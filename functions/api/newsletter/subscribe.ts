@@ -1,4 +1,4 @@
-interface Env { NEWSLETTER_DB: D1Database; RESEND_API_KEY: string; NEWSLETTER_FROM?: string; }
+interface Env { NEWSLETTER_DB: D1Database; RESEND_API_KEY: string; NEWSLETTER_FROM?: string; RATE_LIMIT_HMAC_SECRET?: string; }
 const headers = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
@@ -10,10 +10,19 @@ const headers = {
   "Content-Security-Policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
-const encoder = new TextEncoder();
-async function sha256(value: string) {
-  const digest = await crypto.subtle.digest("SHA-256", encoder.encode(value));
-  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+async function sha256(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function hmacRateKey(secret: string | undefined, value: string): Promise<string> {
+  if (!secret || secret.length < 32) throw new Error("RATE_LIMIT_HMAC_SECRET is not configured");
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(signature), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+async function pruneRateLimits(db: D1Database) {
+  await db.prepare("DELETE FROM newsletter_rate_limits WHERE bucket_key IN (SELECT bucket_key FROM newsletter_rate_limits WHERE window_started_at < ? LIMIT 200)").bind(Date.now() - 86400000).run();
 }
 async function readLimitedJson(request: Request, maxBytes: number) {
   const length = Number(request.headers.get("content-length") || 0);
@@ -62,9 +71,10 @@ export const onRequestPost: PagesFunction<Env> = async ({request,env}) => {
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({error:"Ingresa un correo electrónico válido."},400);
   try {
     const ip = request.headers.get("cf-connecting-ip") || "unknown";
-    const [ipHash,emailHash] = await Promise.all([sha256(`ip:${ip}`),sha256(`email:${email}`)]);
+    const [ipHash,emailHash] = await Promise.all([hmacRateKey(env.RATE_LIMIT_HMAC_SECRET, `newsletter:ip:${ip}`),hmacRateKey(env.RATE_LIMIT_HMAC_SECRET, `newsletter:email:${email}`)]);
     if (!await consumeLimit(env.NEWSLETTER_DB,`sub:ip:${ipHash}`,5,900000)) return json({error:"Demasiados intentos. Espera unos minutos e inténtalo nuevamente."},429);
     if (!await consumeLimit(env.NEWSLETTER_DB,`sub:email:${emailHash}`,3,3600000)) return json({error:"Se alcanzó el límite de solicitudes para este correo. Inténtalo más tarde."},429);
+    await pruneRateLimits(env.NEWSLETTER_DB);
   } catch (error) {
     console.error("Newsletter rate limit failed",error);
     return json({error:"No fue posible procesar la solicitud en este momento."},503);

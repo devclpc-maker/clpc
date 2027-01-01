@@ -18,7 +18,7 @@ jobs:
     name: Dependency security audit
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -27,16 +27,6 @@ jobs:
           cache: npm
       - name: Regenerate lockfile for updated dependencies
         run: npm install --package-lock-only --ignore-scripts
-      - name: Commit refreshed lockfile on the security branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/security/newsletter-hardening'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh lockfile for Astro security upgrade"
-            git push
-          fi
       - run: npm ci
       - name: Audit all production dependency vulnerabilities
         run: npm audit --omit=dev
@@ -55,4 +45,23 @@ jobs:
       - name: Regenerate lockfile for updated dependencies
         run: npm install --package-lock-only --ignore-scripts
       - run: npm ci
+      - name: Type-check Cloudflare API handlers
+        run: |
+          cat > /tmp/cloudflare-pages-types.d.ts <<'EOF'
+          interface D1Result { meta?: { changes?: number } }
+          interface D1PreparedStatement {
+            bind(...values: unknown[]): D1PreparedStatement;
+            first<T>(): Promise<T | null>;
+            run(): Promise<D1Result>;
+          }
+          interface D1Database { prepare(query: string): D1PreparedStatement }
+          type PagesFunction<Env> = (context: { request: Request; env: Env }) => Response | Promise<Response>;
+          EOF
+          npx --yes --package=typescript@5.9.3 tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --skipLibCheck /tmp/cloudflare-pages-types.d.ts functions/api/newsletter/subscribe.ts functions/api/contact.ts
+      - name: Test contact honeypot and anti-abuse limits without sending real email
+        run: |
+          npx --yes --package=typescript@5.9.3 tsc --strict --target ES2022 --module commonjs --moduleResolution node --lib ES2022,DOM --skipLibCheck --rootDir . --outDir .contact-test-build /tmp/cloudflare-pages-types.d.ts functions/api/contact.ts
+          mv .contact-test-build/functions/api/contact.js .contact-test-build/functions/api/contact.cjs
+          node --test tests/contact-security.test.cjs
+          rm -rf .contact-test-build
       - run: npm run build
