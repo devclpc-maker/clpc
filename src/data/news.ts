@@ -9,6 +9,7 @@ export interface NewsItem {
   sourceLabel?: string;
   sourceUrl?: string;
   image?: string;
+  images?: string[];
 }
 
 export const newsItems: NewsItem[] = [
@@ -28,6 +29,7 @@ export const newsItems: NewsItem[] = [
       'En materia de digitalización, Gate Manager completó dentro del plazo los desarrollos asociados al cumplimiento de la Ley 21.719 y realizó sus primeras consultas exitosas a SITCOMEX. La siguiente etapa considera medir las validaciones y desarrollar una capa de integración para los integrantes de la CLPC, con un hito previsto para marzo de 2027. Paralelamente, avanza un módulo de trazabilidad agroexportadora, con pruebas en tiempo real junto a una planta exportadora y la zona de regulación de frecuencia.',
       'Para la Ruta 44 se contempla coordinar al menos dos jornadas de fiscalización con las autoridades durante la temporada estival. Se trata de acciones planificadas, no de fiscalizaciones que ya se hayan realizado.',
     ],
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQHk2wNgF--iAA/feedshare-shrink_1280/B4DaJ0WyoFGcAI-/0/1797248461636?e=2147483647&v=beta&t=dZwMgTvsOpelGB20YsKklf_ROnbmTN4-Tg1BfXhEEfQ"],
     sourceLabel: 'Boletín Informativo CLPC · Noviembre 2026 y LinkedIn oficial de CLPC · Avances de la Sesión Ampliada N.º 2',
     sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_clpc-present%C3%B3-sus-avances-en-el-plan-de-activity-7538206418047250432-aJ7S',
     image: '/images/noticias/plan-logistica-colaborativa-2026.jpg',
@@ -77,6 +79,12 @@ export const newsItems: NewsItem[] = [
       'La instancia reunió a los actores clave de la cadena logística en atención a cruceros: empresa portuaria, terminal, agencias de naves, comunidad logística, servicios públicos y agencias encargadas de la coordinación de las recaladas, con el objetivo de compartir información actualizada y alinear criterios para una temporada segura y sin inconvenientes.',
       'La temporada se inició el 3 de diciembre con la recalada del Oosterdam, y contará con un hito histórico: el 18 de enero Coquimbo recibirá, por primera vez, una recalada doble de cruceros.',
     ],
+    images: [
+      "https://media.licdn.com/dms/image/v2/D4D22AQH6lBh5RRSUxQ/feedshare-shrink_800/B4DaJA87RgJEAk-/0/1796386043342?e=2147483647&v=beta&t=YLVakziQzfTljZyHgZ36PoKja7ffU5XCx6TDVdyjNGM",
+      "https://media.licdn.com/dms/image/v2/D4D22AQGleW11uLh-7A/feedshare-shrink_800/B4DaJA87hlJkAg-/0/1796386044379?e=2147483647&v=beta&t=GYXyjxtd22jj0Cx3RFuxcH0w2DrVYW0V90KPD97pgg0",
+      "https://media.licdn.com/dms/image/v2/D4D22AQFCJfPj4zON5A/feedshare-shrink_800/B4DaJA87M9JEAg-/0/1796386043022?e=2147483647&v=beta&t=klis8tEKVejTAy_YRAJS3K67fDdkXUPnTCVITK7IdsE",
+      "https://media.licdn.com/dms/image/v2/D4D22AQFqCZPu3ODpDg/feedshare-shrink_800/B4DaJA87pRHYAg-/0/1796386044882?e=2147483647&v=beta&t=pM8Q3HeYrKpugk8JjRckwOzL0-LTqxzyBleMksPUJto"
+    ],
     sourceLabel: 'Boletín Informativo CLPC · Noviembre 2026',
     image: '/images/noticias/cruceros-2026-2027.jpg',
   },
@@ -94,6 +102,7 @@ export const newsItems: NewsItem[] = [
       'La coordinación entre Terminal Puerto Coquimbo (TPC), la Comunidad Logística Portuaria de Coquimbo (CLPC), Empresa Portuaria Coquimbo (EPCO), exportadores y servicios públicos considera planificación logística semanal, gestión de flujos de camiones, trazabilidad y monitoreo de temperatura para resguardar la continuidad y calidad de la carga.',
       'Como antecedente, durante la temporada 2025–2026 TPC movilizó 69.400 toneladas de fruta en 32 recaladas. Para el nuevo período, el trabajo colaborativo busca fortalecer la eficiencia de los procesos y la competitividad de las exportaciones regionales.',
     ],
+    images: ["https://image.agendalogistica.cl/2230204.webp?format=jpg&height=548&imageId=2230204&width=960"],
     sourceLabel: 'Agenda Logística · 30 de diciembre de 2026',
     sourceUrl: 'https://www.agendalogistica.cl/exportaciones-maritimo-puertos/tpc-inicia-temporada-fruticola-con-embarque-de-uva-de-mesa-y-nectarines/2230191',
   },
@@ -104,6 +113,9 @@ export const newsItems: NewsItem[] = [
     category: 'Internacional',
     excerpt:
       'La Región de Coquimbo y TPC reforzaron la agenda de integración binacional y desarrollo minero hacia los mercados del Pacífico durante el FNS Forum 2026.',
+    sourceLabel: 'LinkedIn de Terminal Puerto Coquimbo · Misión regional en San Juan',
+    sourceUrl: 'https://es.linkedin.com/posts/terminal-puerto-coquimbo-s-a-_puertocoquimbo-integraci%C3%B3nbinacional-sanjuan-activity-7530611225542422528-VRvR',
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQFRgA2NWSjL_g/feedshare-shrink_800/B4DaIIbAWPJYAg-/0/1795437627013?e=2147483647&v=beta&t=Lvbw_xkRHM5z7FDxxCx38-q3bfiCaAFell2zAddqlUs"],
     content: [
       'En el marco de la Fiesta Nacional del Sol y el FNS Forum 2026 en San Juan, Argentina, la delegación encabezada por el Gobierno Regional de Coquimbo y Terminal Puerto Coquimbo (TPC) abordó oportunidades de inversión, minería y logística transcordillerana.',
       'El trabajo da continuidad a la agenda sostenida con San Juan y Tucumán para posicionar al Puerto de Coquimbo como puerta de salida natural hacia el Pacífico a través del Paso de Agua Negra.',
@@ -140,7 +152,7 @@ export const newsItems: NewsItem[] = [
       'El trabajo considera la coordinación con los actores públicos y privados vinculados a la operación, con foco en anticipar situaciones de congestión y fortalecer la seguridad de los usuarios de la vía.',
     ],
     sourceLabel: 'LinkedIn oficial de CLPC · Subcomisión de Accesibilidad',
-    sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_subcomisi%C3%B3n-de-accesibilidad-sesion%C3%B3-para-activity-7518380445034774528-rrgo',
   },
   {
     slug: 'clpc-participa-industria-en-la-sala-motores-productivos',
@@ -155,7 +167,79 @@ export const newsItems: NewsItem[] = [
       'La participación permitió compartir conocimientos sobre el funcionamiento de la cadena logística portuaria y relevar la importancia de la coordinación entre empresas, instituciones y actores regionales para fortalecer la competitividad del territorio.',
     ],
     sourceLabel: 'LinkedIn oficial de CLPC · La Industria en la Sala',
-    sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_la-clpc-dict%C3%B3-charlas-en-la-industria-en-activity-7518038339418259456-n1Ww',
+  },
+  {
+    slug: 'clpc-radio-guayacan-balance-2026',
+    title: 'CLPC compartió en Radio Guayacán su balance de trabajo 2026',
+    date: '2026-12-29',
+    category: 'Comunidad',
+    excerpt:
+      'La comunidad conversó sobre las acciones realizadas durante 2026 y los desafíos para seguir fortaleciendo el comercio exterior y la economía regional.',
+    content: [
+      'Representantes de la Comunidad Logística Portuaria Coquimbo (CLPC) participaron en el programa “Mira Quién Habla” de Radio Guayacán, donde compartieron parte del trabajo desarrollado durante 2026 y los desafíos para el nuevo año.',
+      'La conversación permitió acercar a la audiencia el quehacer de la comunidad y las acciones de coordinación que impulsa junto a los actores públicos y privados de la cadena logística, en favor del comercio exterior y del dinamismo de la economía regional.',
+      'La CLPC agradeció a Radio Guayacán por abrir este espacio de difusión para que más personas conozcan el trabajo que se realiza en el sistema logístico-portuario de Coquimbo.',
+    ],
+    sourceLabel: 'LinkedIn oficial de CLPC · Participación en Radio Guayacán',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_estuvimos-en-radio-guayac%C3%A1n-la-semana-pasada-activity-7543692199889170432-tL2j',
+    images: ["https://dms.licdn.com/playlist/vid/v2/D4D05AQFkjFcJSC6eTQ/thumbnail-with-play-button-overlay-high/B4DaLCT_PoIgC4-/0/1798556352592?e=2147483647&v=beta&t=qdoMVCmRm-w_gM0vNtijWS06Blw71neJT7gunUgZ3dM"],
+  },
+  {
+    slug: 'cambio-mando-capitania-puerto-coquimbo-2026',
+    title: 'CLPC acompañó el cambio de mando en la Capitanía de Puerto de Coquimbo',
+    date: '2026-12-16',
+    category: 'Comunidad',
+    excerpt:
+      'La comunidad agradeció la gestión del capitán saliente, Daniel Sarzosa, y dio la bienvenida al nuevo capitán, Francisco Briones García.',
+    content: [
+      'La Comunidad Logística Portuaria Coquimbo (CLPC) reconoció la labor del Capitán de Corbeta Litoral Daniel Sarzosa, quien concluyó dos años como Capitán de Puerto de Coquimbo, agradeciendo su trayectoria y el trabajo coordinado con los distintos actores del borde costero.',
+      'Asimismo, la comunidad dio la bienvenida al Capitán de Corbeta Litoral Francisco Briones García, quien asumió como nuevo Capitán de Puerto, y le deseó éxito en sus funciones.',
+      'La CLPC reafirmó su disposición a continuar colaborando con la Autoridad Marítima para contribuir a una actividad portuaria segura, coordinada y vinculada con la comunidad.',
+    ],
+    sourceLabel: 'LinkedIn oficial de CLPC · Cambio de mando en la Capitanía de Puerto',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_cambio-de-mando-en-la-capitan%C3%ADa-de-puerto-activity-7539054648058478592-TQzX',
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQEnHQhG3skTEQ/feedshare-image-high-res/B4DaKAaQIJH8AU-/0/1797450695815?e=2147483647&v=beta&t=KEkVexNzTLeQJ3_Byi5G5dUtjw5aZ8oiU7IQq8lwXkk"],
+  },
+  {
+    slug: 'inicio-temporada-hortofruticola-2026-2027',
+    title: 'CLPC coordinó la jornada de inicio de la temporada hortofrutícola 2026–2027',
+    date: '2026-12-10',
+    category: 'Operaciones',
+    excerpt:
+      'La jornada informativa reunió a servicios públicos y actores privados para coordinar los procesos de exportación y preparación de la temporada frutícola.',
+    content: [
+      'El 10 de diciembre, la Comunidad Logística Portuaria Coquimbo (CLPC), junto al Comité Portuario de Coordinación de Servicios Públicos, realizó la jornada informativa y de coordinación que da inicio a la temporada de exportación frutícola 2026–2027. La actividad se desarrolló en formato híbrido en el Terminal de Pasajeros del Puerto de Coquimbo.',
+      'Durante el encuentro, Aduanas y el Servicio Agrícola y Ganadero (SAG) expusieron aspectos de su competencia en el proceso exportador. Terminal Puerto Coquimbo (TPC) abordó materias operativas, de seguridad e informática, mientras que FYGROUP explicó el funcionamiento de la Zona de Regulación de Frecuencia (ZRF) de camiones.',
+      'La jornada permitió recoger consultas de los asistentes, que serían abordadas por la comunidad en el trabajo de las semanas siguientes. Estas instancias buscan fortalecer la articulación entre los actores públicos y privados vinculados a la cadena logística, de cara a una temporada que requiere coordinación y comunicación permanente.',
+    ],
+    sourceLabel: 'LinkedIn oficial de CLPC · Inicio de temporada hortofrutícola 2026–2027',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_comenz%C3%B3-la-temporada-hortofrut%C3%ADcola-2026-activity-7537267727443460096-neet',
+    images: [
+      "https://media.licdn.com/dms/image/v2/D4D22AQETD2kXSLf3Pg/feedshare-shrink_800/B4DaJnBCROJ4Ag-/0/1797024654708?e=2147483647&v=beta&t=1vqumSoMP8u4xYeS_5HoufaEF_g4RNdwjdlkCwI0-vU",
+      "https://media.licdn.com/dms/image/v2/D4D22AQEROJwGXKV6CA/feedshare-shrink_800/B4DaJnBDhXJIAg-/0/1797024660163?e=2147483647&v=beta&t=aFVJEYYTabr4w8U1Jk7VGJ4nw24F-oKJOybq0htHNLg",
+      "https://media.licdn.com/dms/image/v2/D4D22AQEzpEIhViAvSw/feedshare-shrink_1280/B4DaJnBCNIHIAM-/0/1797024654402?e=2147483647&v=beta&t=mOLbXEU-SaHNFmfU47OOB8mDIY3UD9i1IcFNW2qFTaQ"
+    ],
+  },
+  {
+    slug: 'clpc-expo-congreso-citricos-2026',
+    title: 'CLPC participó en Expo & Congreso Cítricos 2026 en Ovalle',
+    date: '2026-12-03',
+    category: 'Encuentros',
+    excerpt:
+      'La CLPC fue colaboradora de la Expo & Congreso Cítricos 2026, encuentro que reunió a especialistas para abordar mercados, calidad, postcosecha, riego, nutrición, variedades y nuevas tecnologías.',
+    content: [
+      'La Comunidad Logística Portuaria Coquimbo (CLPC) participó como colaboradora en la Expo & Congreso Cítricos 2026, organizada por el Comité de Cítricos de Frutas de Chile y realizada en Ovalle el 3 de diciembre.',
+      'El encuentro reunió a especialistas nacionales e internacionales para abordar temas clave para el sector, entre ellos mercados, calidad y postcosecha, riego, nutrición, nuevas variedades y tecnologías como el uso de drones.',
+      'La CLPC asistió junto a Terminal Puerto Coquimbo (TPC), en una instancia que permitió acercar al mundo productivo y logístico. La competitividad de la fruta se construye en el huerto y también en cada eslabón que permite que llegue a destino en óptimas condiciones.',
+      'La comunidad agradeció la invitación y reafirmó su compromiso con una cadena logística articulada al servicio del desarrollo de la Región de Coquimbo.',
+    ],
+    sourceLabel: 'LinkedIn oficial de CLPC · Expo & Congreso Cítricos 2026',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_clpc-estuvo-presente-en-expo-congreso-activity-7541229240952729600-lnw_',
+    images: [
+          "https://media.licdn.com/dms/image/v2/D4D22AQHS-tPVrp8HRg/feedshare-image-high-res/B4DaKfUCHbJIAU-/0/1797969158917?e=2147483647&v=beta&t=vK9UmRm-nVze3XMeFIoin7WcH8r_2gFBUD-gv2Y_Qn0",
+          "https://media.licdn.com/dms/image/v2/D4D22AQE4sEDcSNVKMA/feedshare-image-high-res/B4DaKfUCGuHIAU-/0/1797969159040?e=2147483647&v=beta&t=4I4ijiqRSHqlBYxcOJ-G7HcPUFZ3IjssZsCm0LqlPls"
+    ],
   },
   {
     slug: 'cuarta-sesion-consejo-coordinacion-ciudad-puerto-2026',
@@ -169,10 +253,12 @@ export const newsItems: NewsItem[] = [
       'Durante la reunión se revisaron materias relacionadas con la accesibilidad regional y la gestión vehicular, además de iniciativas y temas de coordinación asociados al borde costero, el Mercado del Mar, el Sitio de Inspección USDA, el Seminario Internacional de Ingeniería y Operación Portuaria (SIOP) 2026, la temporada de cruceros y el Comité Agua Negra.',
       'La instancia permitió dar continuidad al diálogo y a la coordinación interinstitucional sobre asuntos relevantes para la conectividad, la actividad portuaria y el desarrollo de Coquimbo.',
     ],
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQHMObtQFPVmRA/feedshare-shrink_800/B4DaKkRzcbJgAg-/0/1798052460753?e=2147483647&v=beta&t=OmeSe9wPA6H6cJDmrv2CfRzma9SWwkKVzkqzuwQ6QeE"],
     sourceLabel: 'LinkedIn oficial de CLPC · 4.ª sesión del Consejo Ciudad Puerto',
     sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
   },
   {
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQE1DZtX64s_-Q/feedshare-image-high-res/B4DaHq7.wGGYAQ-/0/1794942954748?e=2147483647&v=beta&t=pSSTT0465Jm7vxFBH7krg9o0pbyG3HO_uozDaI2XqTs"],
     slug: 'aniversario-119-sociedad-agricola-del-norte',
     title: 'CLPC saluda a Sociedad Agrícola del Norte (SAN) en su 119° aniversario',
     date: '2026-11-19',

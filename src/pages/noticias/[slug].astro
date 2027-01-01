@@ -11,6 +11,7 @@ export function getStaticPaths() {
 }
 
 const { article } = Astro.props;
+const articleImages = article.images?.length ? article.images : article.image ? [article.image] : [];
 ---
 
 <BaseLayout title={`${article.title} | ${siteConfig.shortName}`} description={article.excerpt}>
@@ -38,14 +39,22 @@ const { article } = Astro.props;
   </section>
 
   <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-    {article.image && (
+    {articleImages.length > 0 && (
       <figure class="mb-10 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
-        <img
-          src={article.image}
-          alt={article.title}
-          class="w-full h-auto object-cover"
-          loading="eager"
-        />
+        {articleImages.length === 1 ? (
+          <img src={articleImages[0]} alt={article.title} class="w-full h-auto object-cover" loading="eager" />
+        ) : (
+          <div class="grid grid-cols-1 gap-1 sm:grid-cols-2">
+            {articleImages.map((src: string, index: number) => (
+              <img
+                src={src}
+                alt={`${article.title} — fotografía ${index + 1} de ${articleImages.length}`}
+                class="h-full max-h-[520px] w-full object-cover"
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+            ))}
+          </div>
+        )}
       </figure>
     )}
     <div class="prose prose-lg prose-slate mx-auto max-w-none">
