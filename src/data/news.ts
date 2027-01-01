@@ -29,6 +29,7 @@ export const newsItems: NewsItem[] = [
       'En materia de digitalización, Gate Manager completó dentro del plazo los desarrollos asociados al cumplimiento de la Ley 21.719 y realizó sus primeras consultas exitosas a SITCOMEX. La siguiente etapa considera medir las validaciones y desarrollar una capa de integración para los integrantes de la CLPC, con un hito previsto para marzo de 2027. Paralelamente, avanza un módulo de trazabilidad agroexportadora, con pruebas en tiempo real junto a una planta exportadora y la zona de regulación de frecuencia.',
       'Para la Ruta 44 se contempla coordinar al menos dos jornadas de fiscalización con las autoridades durante la temporada estival. Se trata de acciones planificadas, no de fiscalizaciones que ya se hayan realizado.',
     ],
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQHk2wNgF--iAA/feedshare-shrink_1280/B4DaJ0WyoFGcAI-/0/1797248461636?e=2147483647&v=beta&t=dZwMgTvsOpelGB20YsKklf_ROnbmTN4-Tg1BfXhEEfQ"],
     sourceLabel: 'Boletín Informativo CLPC · Noviembre 2026 y LinkedIn oficial de CLPC · Avances de la Sesión Ampliada N.º 2',
     sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_clpc-present%C3%B3-sus-avances-en-el-plan-de-activity-7538206418047250432-aJ7S',
     image: '/images/noticias/plan-logistica-colaborativa-2026.jpg',
