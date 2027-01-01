@@ -159,6 +159,26 @@ export const newsItems: NewsItem[] = [
     sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
   },
   {
+    slug: 'inicio-temporada-hortofruticola-2026-2027',
+    title: 'CLPC coordinó la jornada de inicio de la temporada hortofrutícola 2026–2027',
+    date: '2026-12-10',
+    category: 'Operaciones',
+    excerpt:
+      'La jornada informativa reunió a servicios públicos y actores privados para coordinar los procesos de exportación y preparación de la temporada frutícola.',
+    content: [
+      'El 10 de diciembre, la Comunidad Logística Portuaria Coquimbo (CLPC), junto al Comité Portuario de Coordinación de Servicios Públicos, realizó la jornada informativa y de coordinación que da inicio a la temporada de exportación frutícola 2026–2027. La actividad se desarrolló en formato híbrido en el Terminal de Pasajeros del Puerto de Coquimbo.',
+      'Durante el encuentro, Aduanas y el Servicio Agrícola y Ganadero (SAG) expusieron aspectos de su competencia en el proceso exportador. Terminal Puerto Coquimbo (TPC) abordó materias operativas, de seguridad e informática, mientras que FYGROUP explicó el funcionamiento de la Zona de Regulación de Frecuencia (ZRF) de camiones.',
+      'La jornada permitió recoger consultas de los asistentes, que serían abordadas por la comunidad en el trabajo de las semanas siguientes. Estas instancias buscan fortalecer la articulación entre los actores públicos y privados vinculados a la cadena logística, de cara a una temporada que requiere coordinación y comunicación permanente.',
+    ],
+    sourceLabel: 'LinkedIn oficial de CLPC · Inicio de temporada hortofrutícola 2026–2027',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_comenz%C3%B3-la-temporada-hortofrut%C3%ADcola-2026-activity-7537267727443460096-neet',
+    images: [
+      "https://media.licdn.com/dms/image/v2/D4D22AQETD2kXSLf3Pg/feedshare-shrink_800/B4DaJnBCROJ4Ag-/0/1797024654708?e=2147483647&v=beta&t=1vqumSoMP8u4xYeS_5HoufaEF_g4RNdwjdlkCwI0-vU",
+      "https://media.licdn.com/dms/image/v2/D4D22AQEROJwGXKV6CA/feedshare-shrink_800/B4DaJnBDhXJIAg-/0/1797024660163?e=2147483647&v=beta&t=aFVJEYYTabr4w8U1Jk7VGJ4nw24F-oKJOybq0htHNLg",
+      "https://media.licdn.com/dms/image/v2/D4D22AQEzpEIhViAvSw/feedshare-shrink_1280/B4DaJnBCNIHIAM-/0/1797024654402?e=2147483647&v=beta&t=mOLbXEU-SaHNFmfU47OOB8mDIY3UD9i1IcFNW2qFTaQ"
+    ],
+  },
+  {
     slug: 'clpc-expo-congreso-citricos-2026',
     title: 'CLPC participó en Expo & Congreso Cítricos 2026 en Ovalle',
     date: '2026-12-03',
