@@ -10,6 +10,11 @@ const headers = {
   "Content-Security-Policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
+async function sha256(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
 async function hmacRateKey(secret: string | undefined, value: string): Promise<string> {
   if (!secret || secret.length < 32) throw new Error("RATE_LIMIT_HMAC_SECRET is not configured");
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
