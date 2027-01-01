@@ -71,7 +71,29 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   const url = new URL(request.url);
-  if (url.protocol !== "https:" || request.headers.get("origin") !== url.origin) {
+  const origin = request.headers.get("origin");
+  const referer = request.headers.get("referer");
+  const fetchSite = request.headers.get("sec-fetch-site");
+
+  // Validate same-origin submissions. Some browser/privacy configurations omit
+  // Origin on a top-level form POST; in that case, accept only a same-origin
+  // Referer. Never accept a conflicting Origin or cross-site Fetch Metadata.
+  let sourceMatches = false;
+  if (origin) {
+    try {
+      sourceMatches = new URL(origin).origin === url.origin;
+    } catch {
+      sourceMatches = false;
+    }
+  } else if (referer) {
+    try {
+      sourceMatches = new URL(referer).origin === url.origin;
+    } catch {
+      sourceMatches = false;
+    }
+  }
+
+  if (url.protocol !== "https:" || !sourceMatches || (fetchSite && fetchSite !== "same-origin")) {
     return page("Solicitud no permitida", "No fue posible validar el origen de la solicitud.", false);
   }
   const contentType = (request.headers.get("content-type") || "").split(";", 1)[0].trim().toLowerCase();
