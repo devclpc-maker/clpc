@@ -159,6 +159,22 @@ export const newsItems: NewsItem[] = [
     sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
   },
   {
+    slug: 'cambio-mando-capitania-puerto-coquimbo-2026',
+    title: 'CLPC acompañó el cambio de mando en la Capitanía de Puerto de Coquimbo',
+    date: '2026-12-16',
+    category: 'Comunidad',
+    excerpt:
+      'La comunidad agradeció la gestión del capitán saliente, Daniel Sarzosa, y dio la bienvenida al nuevo capitán, Francisco Briones García.',
+    content: [
+      'La Comunidad Logística Portuaria Coquimbo (CLPC) reconoció la labor del Capitán de Corbeta Litoral Daniel Sarzosa, quien concluyó dos años como Capitán de Puerto de Coquimbo, agradeciendo su trayectoria y el trabajo coordinado con los distintos actores del borde costero.',
+      'Asimismo, la comunidad dio la bienvenida al Capitán de Corbeta Litoral Francisco Briones García, quien asumió como nuevo Capitán de Puerto, y le deseó éxito en sus funciones.',
+      'La CLPC reafirmó su disposición a continuar colaborando con la Autoridad Marítima para contribuir a una actividad portuaria segura, coordinada y vinculada con la comunidad.',
+    ],
+    sourceLabel: 'LinkedIn oficial de CLPC · Cambio de mando en la Capitanía de Puerto',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_cambio-de-mando-en-la-capitan%C3%ADa-de-puerto-activity-7539054648058478592-TQzX',
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQEnHQhG3skTEQ/feedshare-image-high-res/B4DaKAaQIJH8AU-/0/1797450695815?e=2147483647&v=beta&t=KEkVexNzTLeQJ3_Byi5G5dUtjw5aZ8oiU7IQq8lwXkk"],
+  },
+  {
     slug: 'inicio-temporada-hortofruticola-2026-2027',
     title: 'CLPC coordinó la jornada de inicio de la temporada hortofrutícola 2026–2027',
     date: '2026-12-10',
