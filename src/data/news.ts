@@ -139,6 +139,21 @@ export const newsItems: NewsItem[] = [
     sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
   },
   {
+    slug: 'clpc-participa-industria-en-la-sala-motores-productivos',
+    title: 'CLPC acercó la logística portuaria y el comercio exterior a los sectores productivos regionales',
+    date: '2026-12-28',
+    category: 'Comunidad',
+    excerpt:
+      'La Comunidad participó en “La Industria en la Sala”, iniciativa de CPC e INACAP, con charlas sobre comercio exterior y el aporte de una logística eficiente al desarrollo regional.',
+    content: [
+      'La Comunidad Logística Portuaria de Coquimbo (CLPC) participó en la jornada “La Industria en la Sala”, desarrollada en el marco del lanzamiento de Motores Productivos Regionales, iniciativa impulsada por la Confederación de la Producción y del Comercio (CPC) junto a INACAP para fortalecer la inversión, el crecimiento económico y las oportunidades laborales en los territorios.',
+      'En representación de la CLPC, su gerenta, Benita Monárdez, encabezó dos charlas orientadas a acercar estos temas a los sectores productivos: “Comercio Exterior: el rol de la región en las cadenas de comercio internacional y el aporte de la cadena logística portuaria a la competitividad de nuestras exportaciones e importaciones” y “Logística: la importancia de una logística eficiente y coordinada como motor de desarrollo para los sectores productivos de Coquimbo”.',
+      'La participación permitió compartir conocimientos sobre el funcionamiento de la cadena logística portuaria y relevar la importancia de la coordinación entre empresas, instituciones y actores regionales para fortalecer la competitividad del territorio.',
+    ],
+    sourceLabel: 'LinkedIn oficial de CLPC · La Industria en la Sala',
+    sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
+  },
+  {
     slug: 'cuarta-sesion-consejo-coordinacion-ciudad-puerto-2026',
     title: 'CLPC participó en la cuarta sesión anual del Consejo de Coordinación Ciudad Puerto',
     date: '2026-12-09',
