@@ -26,6 +26,31 @@ async function sha256(value: string) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
+async function readLimitedBody(request: Request, maxBytes: number): Promise<string> {
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > maxBytes || !request.body) throw new Error("invalid_size");
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new Error("invalid_size");
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 const validToken = (token: string) => /^[0-9a-f-]{36}\.[0-9a-f-]{36}$/i.test(token);
 
 export const onRequestGet: PagesFunction<Env> = async ({ request }) => {
@@ -56,9 +81,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   let form: URLSearchParams;
   try {
-    const raw = await request.text();
-    if (new TextEncoder().encode(raw).byteLength > 512) throw new Error("too_large");
-    form = new URLSearchParams(raw);
+    form = new URLSearchParams(await readLimitedBody(request, 512));
   } catch {
     return page("Solicitud inválida", "No fue posible leer la confirmación.", false);
   }
