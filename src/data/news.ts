@@ -102,7 +102,8 @@ export const newsItems: NewsItem[] = [
       'La coordinación entre Terminal Puerto Coquimbo (TPC), la Comunidad Logística Portuaria de Coquimbo (CLPC), Empresa Portuaria Coquimbo (EPCO), exportadores y servicios públicos considera planificación logística semanal, gestión de flujos de camiones, trazabilidad y monitoreo de temperatura para resguardar la continuidad y calidad de la carga.',
       'Como antecedente, durante la temporada 2025–2026 TPC movilizó 69.400 toneladas de fruta en 32 recaladas. Para el nuevo período, el trabajo colaborativo busca fortalecer la eficiencia de los procesos y la competitividad de las exportaciones regionales.',
     ],
-    images: ["https://image.agendalogistica.cl/2230204.webp?format=jpg&height=548&imageId=2230204&width=960"],
+    images: ['https://image.agendalogistica.cl/2230204.jpg?imageId=2230204&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683'],
+    image: 'https://image.agendalogistica.cl/2230204.jpg?imageId=2230204&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683',
     sourceLabel: 'Agenda Logística · 30 de diciembre de 2026',
     sourceUrl: 'https://www.agendalogistica.cl/exportaciones-maritimo-puertos/tpc-inicia-temporada-fruticola-con-embarque-de-uva-de-mesa-y-nectarines/2230191',
   },
@@ -153,6 +154,8 @@ export const newsItems: NewsItem[] = [
     ],
     sourceLabel: 'LinkedIn oficial de CLPC · Subcomisión de Accesibilidad',
     sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_subcomisi%C3%B3n-de-accesibilidad-sesion%C3%B3-para-activity-7518380445034774528-rrgo',
+    image: 'https://media.licdn.com/dms/image/v2/D4D22AQHTOdHmiqblug/feedshare-shrink_800/B4DaFanLExHoAo-/0/1792521581176?e=2147483647&v=beta&t=1bPa02Z4Uj5aagJBcjv5vWt0qy9spzkD7EQgbJKQss8',
+    images: ['https://media.licdn.com/dms/image/v2/D4D22AQHTOdHmiqblug/feedshare-shrink_800/B4DaFanLExHoAo-/0/1792521581176?e=2147483647&v=beta&t=1bPa02Z4Uj5aagJBcjv5vWt0qy9spzkD7EQgbJKQss8'],
   },
   {
     slug: 'clpc-participa-industria-en-la-sala-motores-productivos',
