@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { onRequestPost } = require("../.contact-test-build/contact.js");
+const { onRequestPost } = require("../.contact-test-build/functions/api/contact.js");
 
 const SECRET = "test-only-secret-with-at-least-32-characters";
 const validBody = (overrides = {}) => ({
