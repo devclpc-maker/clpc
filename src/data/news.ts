@@ -171,6 +171,12 @@ export const newsItems: NewsItem[] = [
     ],
     sourceLabel: 'LinkedIn oficial de CLPC · La Industria en la Sala',
     sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_la-clpc-dict%C3%B3-charlas-en-la-industria-en-activity-7518038339418259456-n1Ww',
+    images: [
+      'https://media.licdn.com/dms/image/v2/D4D22AQGmPv5wve3Qwg/feedshare-shrink_800/B4DaFVVgy4LAAc-/0/1792433065556',
+      'https://media.licdn.com/dms/image/v2/D4D22AQGiUfc1ByN0Nw/feedshare-shrink_480/B4DaFVVgylJoAg-/0/1792433065586',
+      'https://media.licdn.com/dms/image/v2/D4D22AQEkj_qaVXzCiw/feedshare-shrink_480/B4DaFVVgwbJMAg-/0/1792433065247',
+    ],
+    image: 'https://media.licdn.com/dms/image/v2/D4D22AQGmPv5wve3Qwg/feedshare-shrink_800/B4DaFVVgy4LAAc-/0/1792433065556',
   },
   {
     slug: 'clpc-radio-guayacan-balance-2026',
