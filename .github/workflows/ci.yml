@@ -61,6 +61,7 @@ jobs:
       - name: Test contact honeypot and anti-abuse limits without sending real email
         run: |
           npx --yes --package=typescript@5.9.3 tsc --strict --target ES2022 --module commonjs --moduleResolution node --lib ES2022,DOM --skipLibCheck --rootDir . --outDir .contact-test-build /tmp/cloudflare-pages-types.d.ts functions/api/contact.ts
+          mv .contact-test-build/functions/api/contact.js .contact-test-build/functions/api/contact.cjs
           node --test tests/contact-security.test.cjs
           rm -rf .contact-test-build
       - run: npm run build
