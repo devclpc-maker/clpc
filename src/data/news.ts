@@ -102,6 +102,7 @@ export const newsItems: NewsItem[] = [
       'La coordinación entre Terminal Puerto Coquimbo (TPC), la Comunidad Logística Portuaria de Coquimbo (CLPC), Empresa Portuaria Coquimbo (EPCO), exportadores y servicios públicos considera planificación logística semanal, gestión de flujos de camiones, trazabilidad y monitoreo de temperatura para resguardar la continuidad y calidad de la carga.',
       'Como antecedente, durante la temporada 2025–2026 TPC movilizó 69.400 toneladas de fruta en 32 recaladas. Para el nuevo período, el trabajo colaborativo busca fortalecer la eficiencia de los procesos y la competitividad de las exportaciones regionales.',
     ],
+    images: ["https://image.agendalogistica.cl/2230204.webp?format=jpg&height=548&imageId=2230204&width=960"],
     sourceLabel: 'Agenda Logística · 30 de diciembre de 2026',
     sourceUrl: 'https://www.agendalogistica.cl/exportaciones-maritimo-puertos/tpc-inicia-temporada-fruticola-con-embarque-de-uva-de-mesa-y-nectarines/2230191',
   },
