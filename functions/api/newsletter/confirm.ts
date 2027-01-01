@@ -72,14 +72,14 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   const url = new URL(request.url);
   const origin = request.headers.get("origin");
-  const fetchSite = request.headers.get("sec-fetch-site");
 
-  // The confirmation token is a high-entropy, single-use capability delivered
-  // to the subscriber's mailbox. Some browsers omit Origin on native form POSTs;
-  // Referrer-Policy: no-referrer also intentionally suppresses Referer.
-  // Validate Origin when present, and reject explicit cross-site Fetch Metadata.
+  // The confirmation token is a high-entropy, mailbox-delivered, single-use
+  // capability. Safari and privacy-focused mail/browser handoffs can provide
+  // an opaque Origin ("null") or cross-site navigation metadata for a user-
+  // initiated form submission. Reject an explicit, parseable foreign Origin,
+  // but do not rely on Fetch Metadata or opaque Origin values for this flow.
   let originMatches = true;
-  if (origin) {
+  if (origin && origin !== "null") {
     try {
       originMatches = new URL(origin).origin === url.origin;
     } catch {
@@ -87,7 +87,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     }
   }
 
-  if (url.protocol !== "https:" || !originMatches || fetchSite === "cross-site") {
+  if (url.protocol !== "https:" || !originMatches) {
     return page("Solicitud no permitida", "No fue posible validar el origen de la solicitud.", false);
   }
   const contentType = (request.headers.get("content-type") || "").split(";", 1)[0].trim().toLowerCase();
