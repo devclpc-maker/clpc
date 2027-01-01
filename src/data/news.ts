@@ -190,11 +190,12 @@ export const newsItems: NewsItem[] = [
       'Durante la reunión se revisaron materias relacionadas con la accesibilidad regional y la gestión vehicular, además de iniciativas y temas de coordinación asociados al borde costero, el Mercado del Mar, el Sitio de Inspección USDA, el Seminario Internacional de Ingeniería y Operación Portuaria (SIOP) 2026, la temporada de cruceros y el Comité Agua Negra.',
       'La instancia permitió dar continuidad al diálogo y a la coordinación interinstitucional sobre asuntos relevantes para la conectividad, la actividad portuaria y el desarrollo de Coquimbo.',
     ],
-    images: ["https://media.licdn.com/dms/image/v2/D4D22AQHMObtQFPVmRA/feedshare-shrink_800/B4DaKkRzcbJgAg-/0/1798052460753?e=2147483647"],
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQHMObtQFPVmRA/feedshare-shrink_800/B4DaKkRzcbJgAg-/0/1798052460753?e=2147483647&v=beta&t=OmeSe9wPA6H6cJDmrv2CfRzma9SWwkKVzkqzuwQ6QeE"],
     sourceLabel: 'LinkedIn oficial de CLPC · 4.ª sesión del Consejo Ciudad Puerto',
     sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
   },
   {
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQE1DZtX64s_-Q/feedshare-image-high-res/B4DaHq7.wGGYAQ-/0/1794942954748?e=2147483647&v=beta&t=pSSTT0465Jm7vxFBH7krg9o0pbyG3HO_uozDaI2XqTs"],
     slug: 'aniversario-119-sociedad-agricola-del-norte',
     title: 'CLPC saluda a Sociedad Agrícola del Norte (SAN) en su 119° aniversario',
     date: '2026-11-19',
