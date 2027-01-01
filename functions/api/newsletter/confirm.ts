@@ -72,28 +72,22 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   const url = new URL(request.url);
   const origin = request.headers.get("origin");
-  const referer = request.headers.get("referer");
   const fetchSite = request.headers.get("sec-fetch-site");
 
-  // Validate same-origin submissions. Some browser/privacy configurations omit
-  // Origin on a top-level form POST; in that case, accept only a same-origin
-  // Referer. Never accept a conflicting Origin or cross-site Fetch Metadata.
-  let sourceMatches = false;
+  // The confirmation token is a high-entropy, single-use capability delivered
+  // to the subscriber's mailbox. Some browsers omit Origin on native form POSTs;
+  // Referrer-Policy: no-referrer also intentionally suppresses Referer.
+  // Validate Origin when present, and reject explicit cross-site Fetch Metadata.
+  let originMatches = true;
   if (origin) {
     try {
-      sourceMatches = new URL(origin).origin === url.origin;
+      originMatches = new URL(origin).origin === url.origin;
     } catch {
-      sourceMatches = false;
-    }
-  } else if (referer) {
-    try {
-      sourceMatches = new URL(referer).origin === url.origin;
-    } catch {
-      sourceMatches = false;
+      originMatches = false;
     }
   }
 
-  if (url.protocol !== "https:" || !sourceMatches || (fetchSite && fetchSite !== "same-origin")) {
+  if (url.protocol !== "https:" || !originMatches || fetchSite === "cross-site") {
     return page("Solicitud no permitida", "No fue posible validar el origen de la solicitud.", false);
   }
   const contentType = (request.headers.get("content-type") || "").split(";", 1)[0].trim().toLowerCase();
