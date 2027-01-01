@@ -113,6 +113,9 @@ export const newsItems: NewsItem[] = [
     category: 'Internacional',
     excerpt:
       'La Región de Coquimbo y TPC reforzaron la agenda de integración binacional y desarrollo minero hacia los mercados del Pacífico durante el FNS Forum 2026.',
+    sourceLabel: 'LinkedIn de Terminal Puerto Coquimbo · Misión regional en San Juan',
+    sourceUrl: 'https://es.linkedin.com/posts/terminal-puerto-coquimbo-s-a-_puertocoquimbo-integraci%C3%B3nbinacional-sanjuan-activity-7530611225542422528-VRvR',
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQFRgA2NWSjL_g/feedshare-shrink_800/B4DaIIbAWPJYAg-/0/1795437627013?e=2147483647&v=beta&t=Lvbw_xkRHM5z7FDxxCx38-q3bfiCaAFell2zAddqlUs"],
     content: [
       'En el marco de la Fiesta Nacional del Sol y el FNS Forum 2026 en San Juan, Argentina, la delegación encabezada por el Gobierno Regional de Coquimbo y Terminal Puerto Coquimbo (TPC) abordó oportunidades de inversión, minería y logística transcordillerana.',
       'El trabajo da continuidad a la agenda sostenida con San Juan y Tucumán para posicionar al Puerto de Coquimbo como puerta de salida natural hacia el Pacífico a través del Paso de Agua Negra.',
