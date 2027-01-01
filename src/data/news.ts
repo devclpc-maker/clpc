@@ -172,11 +172,11 @@ export const newsItems: NewsItem[] = [
     sourceLabel: 'LinkedIn oficial de CLPC · La Industria en la Sala',
     sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_la-clpc-dict%C3%B3-charlas-en-la-industria-en-activity-7518038339418259456-n1Ww',
     images: [
-      'https://media.licdn.com/dms/image/v2/D4D22AQGmPv5wve3Qwg/feedshare-shrink_800/B4DaFVVgy4LAAc-/0/1792433065556',
-      'https://media.licdn.com/dms/image/v2/D4D22AQGiUfc1ByN0Nw/feedshare-shrink_480/B4DaFVVgylJoAg-/0/1792433065586',
-      'https://media.licdn.com/dms/image/v2/D4D22AQEkj_qaVXzCiw/feedshare-shrink_480/B4DaFVVgwbJMAg-/0/1792433065247',
+      'https://media.licdn.com/dms/image/v2/D4D22AQGmPv5wve3Qwg/feedshare-shrink_800/B4DaFVVgy4LAAc-/0/1792433065556?e=1800489600&v=beta&t=-EZK7sHJZ97iMykaMeF3BI-GgV_xNiYwoIYgMkJ_Bbw',
+      'https://media.licdn.com/dms/image/v2/D4D22AQGiUfc1ByN0Nw/feedshare-shrink_480/B4DaFVVgylJoAg-/0/1792433065586?e=1800489600&v=beta&t=ZFyZld1PDzrIf19eUYmiq5RtlNh7AX6EFuVlJ-oM7hk',
+      'https://media.licdn.com/dms/image/v2/D4D22AQEkj_qaVXzCiw/feedshare-shrink_480/B4DaFVVgwbJMAg-/0/1792433065247?e=1800489600&v=beta&t=YMcU9MaYgSyLl6Oo2PYMrsrZn5Y3X4Mckz3HEHA0RFs',
     ],
-    image: 'https://media.licdn.com/dms/image/v2/D4D22AQGmPv5wve3Qwg/feedshare-shrink_800/B4DaFVVgy4LAAc-/0/1792433065556',
+    image: 'https://media.licdn.com/dms/image/v2/D4D22AQGmPv5wve3Qwg/feedshare-shrink_800/B4DaFVVgy4LAAc-/0/1792433065556?e=1800489600&v=beta&t=-EZK7sHJZ97iMykaMeF3BI-GgV_xNiYwoIYgMkJ_Bbw',
   },
   {
     slug: 'clpc-radio-guayacan-balance-2026',
