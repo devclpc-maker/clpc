@@ -45,7 +45,7 @@
 | **Panel SIOP 2026 sobre gobernanza e integración** | Comprobar si el contenido de la noticia cubre el panel y las publicaciones de difusión sin repetirlas. | Usar solo imágenes propias del panel y confirmar nombres/cargos con fuente del evento. |
 | **Plan de Logística Colaborativa 2026–2027** | Mantener en una sola noticia la presentación inicial y avances posteriores, diferenciando claramente acciones realizadas de acciones planificadas. | Evitar crear entradas separadas para cada post de convocatoria o seguimiento. |
 | **Temporada de cruceros 2026–2027** | Mantener separada de la noticia de cierre de temporada 2025–2026. | Son temporadas distintas; no mezclar cifras ni imágenes. |
-| **La Industria en la Sala** | Completar la galería con las dos fotografías originales que el usuario confirmó en Drive; descartar la tercera. | PR #12 sigue abierto. Las dos imágenes de Drive todavía deben descargarse e inspeccionarse para verificar que son las fotografías correctas y alojarlas localmente. No fusionar PR #12 todavía. |
+| **La Industria en la Sala** | Se excluye del trabajo editorial pendiente por decisión del usuario. | No preparar cambios ni nuevas imágenes para esta noticia. |
 | **Accesibilidad y seguridad vial en los accesos al puerto** | Mantener la noticia actual; revisar si existen fotos adicionales de la publicación original que puedan incorporarse. | Las imágenes deben corresponder a esa actividad y no a otra publicación. |
 
 ## 3. Publicaciones que no recomiendo convertir en noticias independientes
@@ -83,16 +83,15 @@ No se recomienda transformar este bloque directamente en noticias sin resolver d
 
 ## 6. Orden sugerido de ejecución
 
-1. Resolver las dos fotografías originales de «La Industria en la Sala» y completar PR #12.
-2. Preparar primero las noticias de aniversario CLPC, cierre de Red Proveedores y transformación digital, una vez recuperadas sus fuentes completas.
-3. Preparar Fruittrade, educación/CTCI y Paso de Agua Negra con sus fotografías verificadas.
-4. Revisar y ampliar galerías del Tercer Encuentro y SIOP.
-5. Evaluar los temas de temporada de cruceros 2025–2026 y mesa de cítricos después de confirmar fechas y cifras.
+1. Preparar las noticias de aniversario CLPC, cierre de Red Proveedores y transformación digital, una vez recuperadas sus fuentes completas.
+2. Preparar Fruittrade, educación/CTCI y Paso de Agua Negra con sus fotografías verificadas.
+3. Revisar y ampliar galerías del Tercer Encuentro y SIOP.
+4. Evaluar los temas de temporada de cruceros 2025–2026 y mesa de cítricos después de confirmar fechas y cifras.
 
 ## 7. Estado y límites de esta propuesta
 
 - Esta propuesta no modifica `src/data/news.ts` ni crea noticias visibles en el sitio.
 - No se han descargado ni copiado imágenes desde LinkedIn/Drive en esta etapa.
-- No se ha fusionado PR #12.
+- La noticia «La Industria en la Sala» queda fuera del alcance editorial pendiente; su PR #12 fue cerrado sin fusionar.
 - No se ha ejecutado ningún despliegue.
 - Las fechas sin día confirmado se mantienen como pendientes; no deben convertirse en fechas de publicación sin validación.
