@@ -9,6 +9,7 @@ export interface NewsItem {
   sourceLabel?: string;
   sourceUrl?: string;
   image?: string;
+  images?: string[];
 }
 
 export const newsItems: NewsItem[] = [
@@ -158,6 +159,26 @@ export const newsItems: NewsItem[] = [
     sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
   },
   {
+    slug: 'clpc-expo-congreso-citricos-2026',
+    title: 'CLPC participó en Expo & Congreso Cítricos 2026 en Ovalle',
+    date: '2026-12-03',
+    category: 'Encuentros',
+    excerpt:
+      'La CLPC fue colaboradora de la Expo & Congreso Cítricos 2026, encuentro que reunió a especialistas para abordar mercados, calidad, postcosecha, riego, nutrición, variedades y nuevas tecnologías.',
+    content: [
+      'La Comunidad Logística Portuaria Coquimbo (CLPC) participó como colaboradora en la Expo & Congreso Cítricos 2026, organizada por el Comité de Cítricos de Frutas de Chile y realizada en Ovalle el 3 de diciembre.',
+      'El encuentro reunió a especialistas nacionales e internacionales para abordar temas clave para el sector, entre ellos mercados, calidad y postcosecha, riego, nutrición, nuevas variedades y tecnologías como el uso de drones.',
+      'La CLPC asistió junto a Terminal Puerto Coquimbo (TPC), en una instancia que permitió acercar al mundo productivo y logístico. La competitividad de la fruta se construye en el huerto y también en cada eslabón que permite que llegue a destino en óptimas condiciones.',
+      'La comunidad agradeció la invitación y reafirmó su compromiso con una cadena logística articulada al servicio del desarrollo de la Región de Coquimbo.',
+    ],
+    sourceLabel: 'LinkedIn oficial de CLPC · Expo & Congreso Cítricos 2026',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_clpc-estuvo-presente-en-expo-congreso-activity-7541229240952729600-lnw_',
+    images: [
+          "https://media.licdn.com/dms/image/v2/D4D22AQHS-tPVrp8HRg/feedshare-image-high-res/B4DaKfUCHbJIAU-/0/1797969158917?e=2147483647&v=beta&t=vK9UmRm-nVze3XMeFIoin7WcH8r_2gFBUD-gv2Y_Qn0",
+          "https://media.licdn.com/dms/image/v2/D4D22AQE4sEDcSNVKMA/feedshare-image-high-res/B4DaKfUCGuHIAU-/0/1797969159040?e=2147483647&v=beta&t=4I4ijiqRSHqlBYxcOJ-G7HcPUFZ3IjssZsCm0LqlPls"
+    ],
+  },
+  {
     slug: 'cuarta-sesion-consejo-coordinacion-ciudad-puerto-2026',
     title: 'CLPC participó en la cuarta sesión anual del Consejo de Coordinación Ciudad Puerto',
     date: '2026-12-09',
@@ -169,6 +190,7 @@ export const newsItems: NewsItem[] = [
       'Durante la reunión se revisaron materias relacionadas con la accesibilidad regional y la gestión vehicular, además de iniciativas y temas de coordinación asociados al borde costero, el Mercado del Mar, el Sitio de Inspección USDA, el Seminario Internacional de Ingeniería y Operación Portuaria (SIOP) 2026, la temporada de cruceros y el Comité Agua Negra.',
       'La instancia permitió dar continuidad al diálogo y a la coordinación interinstitucional sobre asuntos relevantes para la conectividad, la actividad portuaria y el desarrollo de Coquimbo.',
     ],
+    images: ["https://media.licdn.com/dms/image/v2/D4D22AQHMObtQFPVmRA/feedshare-shrink_800/B4DaKkRzcbJgAg-/0/1798052460753?e=2147483647"],
     sourceLabel: 'LinkedIn oficial de CLPC · 4.ª sesión del Consejo Ciudad Puerto',
     sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
   },
