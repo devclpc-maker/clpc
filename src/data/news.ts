@@ -317,4 +317,22 @@ export const newsItems: NewsItem[] = [
     images: ['https://portalportuario.cl/wp-content/uploads/2026/04/2-420x315.jpeg'],
 
   },
+  {
+    slug: 'entrevista-benita-monardez-ultima-milla-puerto-coquimbo',
+    title: 'Benita Monárdez aborda los desafíos de conectividad y última milla del Puerto de Coquimbo',
+    date: '2026-12-18',
+    category: 'Operaciones',
+    excerpt:
+      'La gerenta de la CLPC explicó las medidas de coordinación para la temporada frutícola y planteó desafíos de seguridad vial, infraestructura, integración digital y conectividad regional.',
+    content: [
+      'En una entrevista con Agenda Logística publicada el 18 de diciembre de 2026, Benita Monárdez, gerenta de la Comunidad Logística Portuaria Coquimbo (CLPC), abordó la preparación de la temporada de exportaciones frutícolas y los desafíos de conectividad que enfrenta el Puerto de Coquimbo.',
+      'Entre las medidas descritas como activadas o en curso se encuentran la mesa de accesibilidad, un canal de coordinación por WhatsApp con la Unión Operativa de Tránsito y Carabineros, y trabajos con el municipio y la Dirección de Tránsito para repintar soleras y reponer señalética. También se informó la reactivación de la zona de regulación de frecuencia de camiones en El Panul para ordenar las llegadas al puerto.',
+      'La entrevista identificó además desafíos que requieren trabajo futuro: mejorar la seguridad de las zonas de estacionamiento de camiones, avanzar en infraestructura de última milla, integrar digitalmente a los participantes de la cadena y fortalecer la conectividad con Argentina mediante el corredor de Agua Negra. La propuesta de revisar los criterios de evaluación de proyectos y las conversaciones para atraer una tercera línea naviera fueron planteadas como gestiones o aspiraciones, no como medidas ya implementadas.',
+      'Monárdez señaló que, al momento de la entrevista, operaban dos líneas navieras —Maersk y Cool Carriers— y que se mantenían conversaciones para incorporar una tercera alternativa.',
+    ],
+    sourceLabel: 'Agenda Logística · Entrevista a Benita Monárdez · 18 de diciembre de 2026',
+    sourceUrl: 'https://www.agendalogistica.cl/cadena-logistica-comunidad-logistica-conectividad/los-puertos-de-uso-publico-tenemos-ultimas-millas-muy-congestionadas/2226729',
+    image: 'https://image.agendalogistica.cl/2226748.webp?croph=44.25&cropw=100.00&format=jpg&height=548&imageId=2226748&width=960&x=0.00&y=18.20',
+    images: ['https://image.agendalogistica.cl/2226748.webp?croph=44.25&cropw=100.00&format=jpg&height=548&imageId=2226748&width=960&x=0.00&y=18.20'],
+  },
 ];
