@@ -272,4 +272,54 @@ export const newsItems: NewsItem[] = [
       'La Comunidad Logística Portuaria de Coquimbo felicitó a la Sociedad Agrícola del Norte A.G. (SAN) y a su presidenta María Inés Figari —integrante del directorio de CLPC— por sus 119 años de trayectoria apoyando a productores y exportadores de la región.',
     ],
   },
+
+  {
+    slug: 'clpc-cierre-segundo-ano-red-proveedores-corfo',
+    title: 'CLPC cerró el segundo año del proyecto Red de Proveedores de CORFO',
+    date: '2026-08-19',
+    category: 'Operaciones',
+    excerpt:
+      'El programa desarrolló 14 iniciativas para fortalecer a empresas proveedoras y avanzar en transformación digital, trazabilidad, vinculación y sostenibilidad del sistema logístico-portuario.',
+    content: [
+      'La Comunidad Logística Portuaria de Coquimbo (CLPC) culminó el segundo año de ejecución del proyecto “Aumentar las capacidades de empresas proveedoras para el desarrollo y conservación del Puerto de Coquimbo”, iniciativa apoyada por CORFO, administrada por Codesser y con Empresa Portuaria Coquimbo (EPCO) como entidad mandante.',
+      'El programa contempló una inversión total de $60 millones, de los cuales CORFO aportó $30 millones y el monto restante fue financiado por empresas del rubro portuario integrantes de la CLPC. La actividad de cierre se realizó en el Terminal de Pasajeros de TPC y reunió a representantes del sector público y privado, empresas proveedoras y actores del comercio exterior regional.',
+      'Durante el segundo año se desarrollaron 14 iniciativas, entre ellas mesas de trabajo sobre transformación digital, un sistema piloto de seguimiento digital de fruta y otros productos de exportación, charlas sobre procesos de exportación e importación, vinculación con la academia, mejoras de acceso a las instalaciones y acciones de economía circular y sustentabilidad.',
+      'Las empresas beneficiadas se relacionan principalmente con la exportación de frutas, productos del mar y transporte. El trabajo busca fortalecer sus capacidades y contribuir a una operación portuaria más eficiente, competitiva y sostenible.',
+      'La CLPC proyecta dar continuidad a esta colaboración y profundizar las iniciativas desarrolladas junto a proveedores, exportadores, empresas e instituciones de la región.'
+    ],
+    sourceLabel: 'PortalPortuario · 19 de agosto de 2026',
+    sourceUrl: 'https://portalportuario.cl/corfo-y-comunidad-logistica-portuaria-de-coquimbo-desarrollan-acciones-para-impulsar-competitividad/',
+  },
+  {
+    slug: 'clpc-participa-fruittrade-2026',
+    title: 'CLPC y TPC promovieron el Puerto de Coquimbo en Fruittrade 2026',
+    date: '2026-10-07',
+    category: 'Encuentros',
+    excerpt:
+      'La participación permitió conversar con productores y exportadores sobre sus necesidades logísticas y las alternativas para embarcar fruta desde la región.',
+    content: [
+      'Terminal Puerto Coquimbo (TPC) y la Comunidad Logística Portuaria de Coquimbo (CLPC) participaron en Fruittrade 2026, convención de la fruticultura chilena organizada por Fedefruta, que reunió a productores, exportadores y otros actores de la cadena.',
+      'Durante el encuentro, ambas organizaciones conversaron con representantes de la industria sobre sus necesidades logísticas para las próximas temporadas y sobre la posibilidad de utilizar el Puerto de Coquimbo como alternativa para embarcar fruta hacia los mercados internacionales.',
+      'La gerenta de la CLPC, Benita Monárdez, destacó que estos espacios permiten fortalecer los vínculos con la industria frutícola y reafirmar el aporte de la logística portuaria de Coquimbo a la competitividad de las exportaciones.',
+      'La participación se enmarcó en el trabajo de colaboración entre el terminal y la comunidad logística para acercar la producción regional a soluciones portuarias eficientes y competitivas.'
+    ],
+    sourceLabel: 'Agenda Logística · 7 de octubre de 2026',
+    sourceUrl: 'https://www.agendalogistica.cl/comunidad-logistica-exportaciones-frutas/tpc-y-clpc-presentan-a-coquimbo-como-alternativa-para-la-fruta/2191691',
+  },
+  {
+    slug: 'clpc-mesa-trabajo-temporada-citricos-2026',
+    title: 'CLPC coordinó con el sector exportador la próxima temporada de cítricos',
+    date: '2026-04-09',
+    category: 'Operaciones',
+    excerpt:
+      'La segunda mesa de trabajo reunió a actores públicos y privados para revisar proyecciones productivas, necesidades logísticas y opciones para dar continuidad a los embarques.',
+    content: [
+      'La Comunidad Logística Portuaria de Coquimbo (CLPC), con el apoyo de Broom Logistics, organizó la segunda mesa de trabajo del sector exportador de cítricos para fortalecer la coordinación entre actores públicos y privados de cara a la próxima temporada.',
+      'La actividad se desarrolló en las instalaciones de Broom Logistics e incluyó presentaciones de Frutas de Chile y Terminal Puerto Coquimbo (TPC), en las que se revisaron el escenario del sector, las proyecciones productivas, las necesidades logísticas y las oportunidades para mejorar la competitividad de las exportaciones regionales.',
+      'Uno de los temas centrales fue evaluar la posibilidad de contar con un servicio marítimo permanente que permita extender las exportaciones más allá del período de mayor actividad de las clementinas. Para avanzar en esa dirección, los participantes destacaron la importancia de consolidar cargas por el Puerto de Coquimbo y mejorar la planificación entre productores, exportadores y operadores portuarios.',
+      'En la jornada participaron ProChile, Westfalia, Dole Chile, Sert Chile, Hernani Ltda., Agrotramp, Exportadora Rosales, Agrícola Oasis y Exportadora Valle del Limarí, entre otros actores del rubro.'
+    ],
+    sourceLabel: 'PortalPortuario · 9 de abril de 2026',
+    sourceUrl: 'https://portalportuario.cl/comunidad-logistica-portuaria-de-coquimbo-coordina-proxima-temporada-exportadora-de-citricos/',
+  },
 ];
