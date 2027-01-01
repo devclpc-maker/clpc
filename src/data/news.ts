@@ -24,8 +24,12 @@ export const newsItems: NewsItem[] = [
       'En la Comunidad Logística Portuaria Coquimbo (CLPC) seguimos impulsando acciones concretas para optimizar nuestra cadena logística y potenciar el comercio exterior de la región. En el marco de la primera sesión, correspondiente a la macrozona centro, del Plan de Logística Colaborativa 2026-2027 —impulsado por el Ministerio de Transportes y Telecomunicaciones (MTT) y el Ministerio de Economía, Fomento y Turismo de Chile, en coordinación con el Programa de Desarrollo Logístico y la Subsecretaría de Relaciones Económicas Internacionales (SUBREI)—, expusimos nuestros objetivos e iniciativas clave para este período.',
       'Como parte de nuestra estrategia operativa, estamos impulsando cuatro iniciativas clave enfocadas en la eficiencia y fluidez del puerto. En el marco del Plan Verano 2026-2027, trabajamos colaborativamente con la cadena logística mediante planificación semanal para agilizar los accesos y reducir errores documentales, complementado con la integración tecnológica de SITCOMEX y el seguimiento vía Gate Manager para asegurar procesos digitales eficientes, trazabilidad de la carga y optimizar la llegada de camiones desde las plantas frigoríficas a la zona de regulación de frecuencia.',
       'Asimismo, estamos coordinando anticipadamente los volúmenes de carga y la capacidad de transferencia junto a los actores productivos del hinterland, mientras reforzamos la gestión vial con jornadas de fiscalización en puntos críticos como la Ruta 44 para prevenir la congestión y mantener despejadas las vías de acceso.',
+      'En una segunda sesión ampliada del Plan de Logística Colaborativa 2026–2027, la CLPC presentó nuevos avances de estas iniciativas. Durante el Plan Verano se realizaron sesiones de coordinación sobre protocolos de emergencias sanitarias y procesos de exportación y control de acceso con SAG y Aduanas. EPCO lidera reuniones semanales de planificación logística y se trabaja en coordinación vial y alternativas de acceso al terminal.',
+      'En materia de digitalización, Gate Manager completó dentro del plazo los desarrollos asociados al cumplimiento de la Ley 21.719 y realizó sus primeras consultas exitosas a SITCOMEX. La siguiente etapa considera medir las validaciones y desarrollar una capa de integración para los integrantes de la CLPC, con un hito previsto para marzo de 2027. Paralelamente, avanza un módulo de trazabilidad agroexportadora, con pruebas en tiempo real junto a una planta exportadora y la zona de regulación de frecuencia.',
+      'Para la Ruta 44 se contempla coordinar al menos dos jornadas de fiscalización con las autoridades durante la temporada estival. Se trata de acciones planificadas, no de fiscalizaciones que ya se hayan realizado.',
     ],
-    sourceLabel: 'Boletín Informativo CLPC · Noviembre 2026',
+    sourceLabel: 'Boletín Informativo CLPC · Noviembre 2026 y LinkedIn oficial de CLPC · Avances de la Sesión Ampliada N.º 2',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_clpc-present%C3%B3-sus-avances-en-el-plan-de-activity-7538206418047250432-aJ7S',
     image: '/images/noticias/plan-logistica-colaborativa-2026.jpg',
   },
   {
@@ -117,6 +121,21 @@ export const newsItems: NewsItem[] = [
     ],
     sourceLabel: 'Boletín Informativo CLPC · Noviembre 2026',
     image: '/images/noticias/visita-tucuman.jpg',
+  },
+  {
+    slug: 'cuarta-sesion-consejo-coordinacion-ciudad-puerto-2026',
+    title: 'CLPC participó en la cuarta sesión anual del Consejo de Coordinación Ciudad Puerto',
+    date: '2026-12-09',
+    category: 'Encuentros',
+    excerpt:
+      'La sesión abordó proyectos de accesibilidad y gestión vehicular, además de iniciativas para el borde costero, el Mercado del Mar y el Sitio de Inspección USDA.',
+    content: [
+      'La Comunidad Logística Portuaria de Coquimbo (CLPC) participó en la cuarta sesión anual del Consejo de Coordinación Ciudad Puerto, realizada el 9 de diciembre y presidida por el gobernador regional de Coquimbo, Cristóbal Juliá, con la secretaría ejecutiva de la Empresa Portuaria Coquimbo.',
+      'Durante la jornada se revisó el trabajo de las subcomisiones de Accesibilidad Regional, con una mirada de mediano y largo plazo, y de Gestión Vehicular, enfocada en acciones de corto plazo. También se compartieron actualizaciones sobre el Mejoramiento del Borde Costero, el Mercado del Mar y el Sitio de Inspección USDA.',
+      'La agenda incluyó además balances del Seminario Internacional de Ingeniería y Operación Portuaria 2026, el inicio de la temporada de cruceros 2026–2027 y el XXIX Comité de Integración Agua Negra. La instancia permitió dar continuidad a la coordinación público-privada y ciudadana en torno a los desafíos del puerto y su relación con Coquimbo.',
+    ],
+    sourceLabel: 'LinkedIn oficial de CLPC · Consejo de Coordinación Ciudad Puerto',
+    sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
   },
   {
     slug: 'aniversario-119-sociedad-agricola-del-norte',
