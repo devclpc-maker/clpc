@@ -167,6 +167,22 @@ export const newsItems: NewsItem[] = [
     sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
   },
   {
+    slug: 'clpc-radio-guayacan-balance-2026',
+    title: 'CLPC compartió en Radio Guayacán su balance de trabajo 2026',
+    date: '2026-12-29',
+    category: 'Comunidad',
+    excerpt:
+      'La comunidad conversó sobre las acciones realizadas durante 2026 y los desafíos para seguir fortaleciendo el comercio exterior y la economía regional.',
+    content: [
+      'Representantes de la Comunidad Logística Portuaria Coquimbo (CLPC) participaron en el programa “Mira Quién Habla” de Radio Guayacán, donde compartieron parte del trabajo desarrollado durante 2026 y los desafíos para el nuevo año.',
+      'La conversación permitió acercar a la audiencia el quehacer de la comunidad y las acciones de coordinación que impulsa junto a los actores públicos y privados de la cadena logística, en favor del comercio exterior y del dinamismo de la economía regional.',
+      'La CLPC agradeció a Radio Guayacán por abrir este espacio de difusión para que más personas conozcan el trabajo que se realiza en el sistema logístico-portuario de Coquimbo.',
+    ],
+    sourceLabel: 'LinkedIn oficial de CLPC · Participación en Radio Guayacán',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_estuvimos-en-radio-guayac%C3%A1n-la-semana-pasada-activity-7543692199889170432-tL2j',
+    images: ["https://dms.licdn.com/playlist/vid/v2/D4D05AQFkjFcJSC6eTQ/thumbnail-with-play-button-overlay-high/B4DaLCT_PoIgC4-/0/1798556352592?e=2147483647&v=beta&t=qdoMVCmRm-w_gM0vNtijWS06Blw71neJT7gunUgZ3dM"],
+  },
+  {
     slug: 'cambio-mando-capitania-puerto-coquimbo-2026',
     title: 'CLPC acompañó el cambio de mando en la Capitanía de Puerto de Coquimbo',
     date: '2026-12-16',
