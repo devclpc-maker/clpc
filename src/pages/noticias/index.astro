@@ -21,10 +21,10 @@ const sortedNews = [...newsItems].sort((a, b) => b.date.localeCompare(a.date));
       {
         sortedNews.map((article) => (
           <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-clpc-navy/30 hover:shadow-lg">
-            {article.image && (
+            {(article.images?.[0] ?? article.image) && (
               <a href={`/noticias/${article.slug}`} class="block aspect-[16/9] w-full overflow-hidden bg-slate-100">
                 <img
-                  src={article.image}
+                  src={article.images?.[0] ?? article.image}
                   alt={article.title}
                   class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   loading="lazy"
