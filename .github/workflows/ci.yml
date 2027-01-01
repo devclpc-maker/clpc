@@ -58,4 +58,9 @@ jobs:
           type PagesFunction<Env> = (context: { request: Request; env: Env }) => Response | Promise<Response>;
           EOF
           npx --yes --package=typescript@5.9.3 tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --skipLibCheck /tmp/cloudflare-pages-types.d.ts functions/api/newsletter/subscribe.ts functions/api/contact.ts
+      - name: Test contact honeypot and anti-abuse limits without sending real email
+        run: |
+          npx --yes --package=typescript@5.9.3 tsc --strict --target ES2022 --module commonjs --moduleResolution node --lib ES2022,DOM --skipLibCheck --rootDir functions/api --outDir .contact-test-build /tmp/cloudflare-pages-types.d.ts functions/api/contact.ts
+          node --test tests/contact-security.test.cjs
+          rm -rf .contact-test-build
       - run: npm run build
