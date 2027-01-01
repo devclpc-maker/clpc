@@ -79,6 +79,12 @@ export const newsItems: NewsItem[] = [
       'La instancia reunió a los actores clave de la cadena logística en atención a cruceros: empresa portuaria, terminal, agencias de naves, comunidad logística, servicios públicos y agencias encargadas de la coordinación de las recaladas, con el objetivo de compartir información actualizada y alinear criterios para una temporada segura y sin inconvenientes.',
       'La temporada se inició el 3 de diciembre con la recalada del Oosterdam, y contará con un hito histórico: el 18 de enero Coquimbo recibirá, por primera vez, una recalada doble de cruceros.',
     ],
+    images: [
+      "https://media.licdn.com/dms/image/v2/D4D22AQH6lBh5RRSUxQ/feedshare-shrink_800/B4DaJA87RgJEAk-/0/1796386043342?e=2147483647&v=beta&t=YLVakziQzfTljZyHgZ36PoKja7ffU5XCx6TDVdyjNGM",
+      "https://media.licdn.com/dms/image/v2/D4D22AQGleW11uLh-7A/feedshare-shrink_800/B4DaJA87hlJkAg-/0/1796386044379?e=2147483647&v=beta&t=GYXyjxtd22jj0Cx3RFuxcH0w2DrVYW0V90KPD97pgg0",
+      "https://media.licdn.com/dms/image/v2/D4D22AQFCJfPj4zON5A/feedshare-shrink_800/B4DaJA87M9JEAg-/0/1796386043022?e=2147483647&v=beta&t=klis8tEKVejTAy_YRAJS3K67fDdkXUPnTCVITK7IdsE",
+      "https://media.licdn.com/dms/image/v2/D4D22AQFqCZPu3ODpDg/feedshare-shrink_800/B4DaJA87pRHYAg-/0/1796386044882?e=2147483647&v=beta&t=pM8Q3HeYrKpugk8JjRckwOzL0-LTqxzyBleMksPUJto"
+    ],
     sourceLabel: 'Boletín Informativo CLPC · Noviembre 2026',
     image: '/images/noticias/cruceros-2026-2027.jpg',
   },
