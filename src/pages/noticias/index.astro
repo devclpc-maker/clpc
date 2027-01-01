@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteConfig } from '../../data/site';
 import { newsItems } from '../../data/news';
+
+const sortedNews = [...newsItems].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
 <BaseLayout title={`Noticias | ${siteConfig.shortName}`} description="Noticias, hitos y eventos de la CLPC.">
@@ -17,7 +19,7 @@ import { newsItems } from '../../data/news';
   <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
     <div class="grid gap-8 lg:grid-cols-2">
       {
-        newsItems.map((article) => (
+        sortedNews.map((article) => (
           <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-clpc-navy/30 hover:shadow-lg">
             {article.image && (
               <a href={`/noticias/${article.slug}`} class="block aspect-[16/9] w-full overflow-hidden bg-slate-100">

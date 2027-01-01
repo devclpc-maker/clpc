@@ -5,7 +5,7 @@ import { newsItems } from '../data/news';
 import { workingGroups } from '../data/workingGroups';
 import AisRadarSection from '../components/AisRadarSection.astro';
 
-const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
+const priorityNews = newsItems.filter((n) => n.featured).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 ---
 
 <BaseLayout>
@@ -88,7 +88,7 @@ const featuredNews = newsItems.filter((n) => n.featured).slice(0, 3);
     </div>
     <div class="mt-10 grid gap-6 md:grid-cols-3">
       {
-        featuredNews.map((article) => (
+        priorityNews.map((article) => (
           <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-clpc-navy/30 hover:shadow-lg">
             {article.image && (
               <a href={`/noticias/${article.slug}`} class="block aspect-[16/10] w-full overflow-hidden bg-slate-100">
