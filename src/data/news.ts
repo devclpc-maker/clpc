@@ -152,7 +152,7 @@ export const newsItems: NewsItem[] = [
       'El trabajo considera la coordinación con los actores públicos y privados vinculados a la operación, con foco en anticipar situaciones de congestión y fortalecer la seguridad de los usuarios de la vía.',
     ],
     sourceLabel: 'LinkedIn oficial de CLPC · Subcomisión de Accesibilidad',
-    sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_subcomisi%C3%B3n-de-accesibilidad-sesion%C3%B3-para-activity-7518380445034774528-rrgo',
   },
   {
     slug: 'clpc-participa-industria-en-la-sala-motores-productivos',
@@ -167,7 +167,7 @@ export const newsItems: NewsItem[] = [
       'La participación permitió compartir conocimientos sobre el funcionamiento de la cadena logística portuaria y relevar la importancia de la coordinación entre empresas, instituciones y actores regionales para fortalecer la competitividad del territorio.',
     ],
     sourceLabel: 'LinkedIn oficial de CLPC · La Industria en la Sala',
-    sourceUrl: 'https://cl.linkedin.com/company/comunidad-log%C3%ADstica-puerto-coquimbo',
+    sourceUrl: 'https://es.linkedin.com/posts/comunidad-log%C3%ADstica-puerto-coquimbo_la-clpc-dict%C3%B3-charlas-en-la-industria-en-activity-7518038339418259456-n1Ww',
   },
   {
     slug: 'clpc-radio-guayacan-balance-2026',
